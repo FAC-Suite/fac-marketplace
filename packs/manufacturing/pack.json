@@ -7,7 +7,6 @@
   "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/manufacturing",
   "icon": "factory",
   "category": "Manufacturing",
-  "min_fac_version": "3.5.0",
   "requires": {
     "apps": [
       "erpnext"

@@ -7,7 +7,6 @@
   "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/retail-distribution",
   "icon": "store",
   "category": "Retail & Distribution",
-  "min_fac_version": "3.5.0",
   "requires": {
     "apps": [
       "erpnext"
