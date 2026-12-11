@@ -1,0 +1,5 @@
+.wob #rules,
+.wob #cap {
+  color: var(--mk-text-muted);
+  margin: 8px 0;
+}

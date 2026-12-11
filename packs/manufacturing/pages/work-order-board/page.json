@@ -1,0 +1,11 @@
+{
+  "title": "Work order board",
+  "description": "Open work orders at a glance: which are late, in process, not started or stopped, and how far each has got.",
+  "slug": "work-order-board",
+  "suggested_roles": ["Manufacturing User", "Manufacturing Manager"],
+  "manifest": {
+    "reads": ["Work Order"],
+    "writes": [],
+    "requires": {"apps": ["erpnext"], "doctypes": ["Work Order"]}
+  }
+}

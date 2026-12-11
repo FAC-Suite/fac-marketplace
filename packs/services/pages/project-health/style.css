@@ -1,0 +1,5 @@
+.ph #rules,
+.ph #cap {
+  color: var(--mk-text-muted);
+  margin: 8px 0;
+}

@@ -1,0 +1,5 @@
+.wo #rules,
+.wo #cap {
+  color: var(--mk-text-muted);
+  margin: 8px 0;
+}

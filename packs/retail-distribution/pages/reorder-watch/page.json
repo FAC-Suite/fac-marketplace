@@ -1,0 +1,11 @@
+{
+  "title": "Reorder watch",
+  "description": "Items whose projected stock has fallen below the reorder level set on the item, by warehouse, with the quantity to reorder.",
+  "slug": "reorder-watch",
+  "suggested_roles": ["Stock User", "Stock Manager", "Purchase User"],
+  "manifest": {
+    "reads": ["Stock Projected Qty", "Item"],
+    "writes": [],
+    "requires": {"apps": ["erpnext"], "doctypes": ["Item", "Bin"], "reports": ["Stock Projected Qty"]}
+  }
+}

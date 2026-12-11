@@ -1,0 +1,11 @@
+{
+  "title": "Who's out",
+  "description": "Approved leave for today, this week and next week: who is away, why, and when they are back.",
+  "slug": "whos-out",
+  "suggested_roles": ["HR User", "HR Manager"],
+  "manifest": {
+    "reads": ["Leave Application"],
+    "writes": [],
+    "requires": {"apps": ["hrms"], "doctypes": ["Leave Application"]}
+  }
+}

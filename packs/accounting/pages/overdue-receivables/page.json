@@ -1,0 +1,11 @@
+{
+  "title": "Overdue receivables",
+  "description": "Unpaid sales invoices past their due date, grouped by customer and aged 0-30, 31-60, 61-90 and over 90 days.",
+  "slug": "overdue-receivables",
+  "suggested_roles": ["Accounts User", "Accounts Manager"],
+  "manifest": {
+    "reads": ["Sales Invoice"],
+    "writes": [],
+    "requires": {"apps": ["erpnext"], "doctypes": ["Sales Invoice"]}
+  }
+}

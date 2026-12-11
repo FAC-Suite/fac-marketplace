@@ -1,0 +1,11 @@
+{
+  "id": "hr-payroll",
+  "title": "HR & Payroll Pack",
+  "description": "Pages for HR teams on Frappe HR: who is on leave today, this week and next.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/hr-payroll",
+  "icon": "users",
+  "category": "HR & Payroll",
+  "requires": {"apps": ["erpnext", "hrms"]}
+}
