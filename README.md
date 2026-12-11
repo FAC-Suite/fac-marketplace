@@ -32,6 +32,17 @@ packs/<folder>/pages/<slug>/         page.json, index.html, script.js, style.css
 
 The full format is described in the FAC documentation under *Internals → Marketplace*.
 
+## Page previews
+
+Admins see a page only through its screenshots until they install it, so give every page at
+least `preview.png`. Add `preview-2.png` and `preview-3.png` for more views (a dark-theme shot,
+an expanded row); the Marketplace shows them in that order, and the first page's `preview.png`
+is the pack's card thumbnail. Keep each file under 1 MB, or the repo fails to sync. A page with
+no `preview.png` still installs, but the sync leaves a note on the repo saying so.
+
+Take screenshots from invented data, never from a real site: customers, employees and amounts in
+a preview are public.
+
 ## Categories
 
 Each pack names one `category`, which the Marketplace uses as a filter. Pick from this list so
