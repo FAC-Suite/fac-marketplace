@@ -5,13 +5,15 @@ const today = frappe.datetime.get_today();
 const $ = (selector) => root_element.querySelector(selector);
 const money = (value) => frappe.format(value || 0, { fieldtype: "Currency" }, { inline: true });
 const byKey = (list, key) => (list || []).reduce((map, row) => ((map[row[key]] ||= []).push(row), map), {});
-const isOverdue = (task) => task.status === "Overdue" || (task.exp_end_date && task.exp_end_date < today);
+// Task exp_end_date is a Date on v15 and a Datetime on v16; compare and show the date part.
+const dateOnly = (value) => (value ? String(value).slice(0, 10) : null);
+const isOverdue = (task) => task.status === "Overdue" || (task.exp_end_date && dateOnly(task.exp_end_date) < today);
 
 function taskRow(task) {
   return {
     title: fac.link("Task", task.name, task.subject || task.name),
     values: {
-      due: task.exp_end_date ? frappe.datetime.str_to_user(task.exp_end_date) : __("No date"),
+      due: task.exp_end_date ? frappe.datetime.str_to_user(dateOnly(task.exp_end_date)) : __("No date"),
       status: { text: __("Overdue"), tone: "danger" },
     },
   };
@@ -86,7 +88,7 @@ async function draw() {
     ],
     rows,
     expand: (row) => Promise.resolve(row.children),
-    search: __("Search projects or customers"),
+    search: __("Search"),
     emptyText: __("No open projects."),
   });
   const count = (key) => rows.filter((r) => r.groups.includes(key)).length;

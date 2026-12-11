@@ -47,7 +47,8 @@ async function draw() {
     return;
   }
   const rows = rowsOf(reply.message || {})
-    .filter((line) => line.re_order_level > 0)
+    // The report ends with a Total row, which has no warehouse.
+    .filter((line) => line.warehouse && line.re_order_level > 0)
     .map(stockRow)
     .sort((a, b) => b.shortage - a.shortage);
 
@@ -63,7 +64,7 @@ async function draw() {
     ],
     rows,
     filter: "below",
-    search: __("Search items or warehouses"),
+    search: __("Search"),
     emptyText: rows.length
       ? __("Nothing is below its reorder level.")
       : __("No item has a reorder level yet. Set one in the Auto re-order section of an Item."),

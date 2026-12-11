@@ -30,6 +30,7 @@ function orderRow(wo) {
     },
     groups: ["open", state, ...(late ? ["late"] : [])],
     search: `${wo.name} ${wo.production_item} ${wo.item_name || ""}`,
+    due: dateOnly(due) || "9999-12-31",
   };
 }
 
@@ -45,7 +46,9 @@ async function draw() {
     $("#orders").textContent = __("You can't read Work Orders, so there is nothing to show.");
     return;
   }
-  const rows = read.slice(0, CAP).map(orderRow);
+  // Late orders first, then by due date.
+  const rows = read.slice(0, CAP).map(orderRow)
+    .sort((a, b) => Number(b.groups.includes("late")) - Number(a.groups.includes("late")) || a.due.localeCompare(b.due));
   const grid = fac.rows($("#orders"), {
     lead: { label: __("Work order") },
     columns: [
@@ -54,7 +57,7 @@ async function draw() {
       { key: "status", label: __("Status") },
     ],
     rows,
-    search: __("Search work orders or items"),
+    search: __("Search"),
     emptyText: __("No open work orders."),
   });
   const count = (key) => rows.filter((r) => r.groups.includes(key)).length;

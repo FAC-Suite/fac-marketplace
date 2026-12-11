@@ -20,7 +20,7 @@ function invoiceRow(invoice) {
   return {
     title: fac.link("Sales Invoice", invoice.name),
     values: {
-      count: frappe.datetime.str_to_user(invoice.due_date),
+      count: __("due {0}", [frappe.datetime.str_to_user(invoice.due_date)]),
       oldest: __("{0} days", [invoice.days]),
       amount: money(invoice.outstanding_amount, invoice.currency),
       bucket: { text: bucket.label, tone: bucket.tone },
@@ -37,7 +37,7 @@ function customerRow(invoices, showCurrency) {
     title: fac.link("Customer", first.customer, first.customer_name || first.customer),
     sub: showCurrency ? first.currency : "",
     values: {
-      count: __("{0} invoices", [invoices.length]),
+      count: invoices.length === 1 ? __("1 invoice") : __("{0} invoices", [invoices.length]),
       oldest: __("{0} days", [oldest]),
       amount: money(total, first.currency),
       bucket: { text: bucket.label, tone: bucket.tone },
@@ -75,19 +75,19 @@ async function draw() {
   const grid = fac.rows($("#customers"), {
     lead: { label: __("Customer") },
     columns: [
-      { key: "count", label: __("Invoices / due") },
+      { key: "count", label: __("Invoices") },
       { key: "oldest", label: __("Days overdue"), align: "end" },
       { key: "amount", label: __("Outstanding"), align: "end" },
       { key: "bucket", label: __("Age") },
     ],
     rows,
     expand: (row) => Promise.resolve(row.children),
-    search: __("Search customers or invoices"),
+    search: __("Search"),
     emptyText: __("No overdue invoices."),
   });
   const count = (key) => invoices.filter((i) => bucketOf(i.days).key === key).length;
   fac.summary($("#tiles"), [
-    { key: "all", label: __("Overdue invoices"), value: invoices.length, note: __("{0} customers", [rows.length]), tone: "neutral" },
+    { key: "all", label: __("Overdue invoices"), value: invoices.length, note: rows.length === 1 ? __("1 customer") : __("{0} customers", [rows.length]), tone: "neutral" },
     ...BUCKETS.map((b) => ({ key: b.key, label: b.label, value: count(b.key), tone: b.tone })),
   ], { onSelect: (key) => grid.setFilter(key) });
   $("#rules").textContent = __(

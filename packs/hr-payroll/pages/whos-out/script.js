@@ -60,7 +60,7 @@ async function draw() {
     ],
     rows,
     filter: "this_week",
-    search: __("Search people, departments or leave types"),
+    search: __("Search"),
     emptyText: __("Nobody is on approved leave in this period."),
   });
   const count = (key) => rows.filter((r) => r.groups.includes(key)).length;

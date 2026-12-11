@@ -3,3 +3,8 @@
   color: var(--mk-text-muted);
   margin: 8px 0;
 }
+
+/* "₹ 45,700.00 of ₹ 48,000.00" reads as one figure, so it never breaks inside. */
+.ph .mk-row-cell-sub {
+  white-space: nowrap;
+}
