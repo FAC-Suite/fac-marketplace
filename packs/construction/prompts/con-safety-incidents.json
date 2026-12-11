@@ -1,0 +1,26 @@
+{
+  "title": "Safety Incident Trends",
+  "description": "Site-safety incident counts, severity mix, and root-cause patterns over time.",
+  "template_content": "Build a safety report for **{{ scope or 'all active sites' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nTally:\n\n- First-Aid, Lost-Time Injury (LTI), Recordable Injury, Near-Miss counts.\n- Total Recordable Injury Rate (TRIR) = (recordable × 200,000) ÷ man-hours worked.\n- Top 3 incident types and top 3 root causes.\n- Trend vs prior period of equal length.\n\nPer site, list any LTI in the period with date, role, and corrective-action status. Conclude with the single highest-leverage corrective action across the portfolio.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    },
+    {
+      "argument_name": "scope",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Scope (optional)"
+    }
+  ]
+}

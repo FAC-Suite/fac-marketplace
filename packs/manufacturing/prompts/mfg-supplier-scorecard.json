@@ -1,0 +1,27 @@
+{
+  "title": "Supplier Scorecard",
+  "description": "Rate suppliers on quality, on-time delivery, price stability, and lead-time reliability.",
+  "template_content": "Build a supplier scorecard covering the period **{{ period_start }} to {{ period_end }}**.\n\nFor each supplier with at least {{ min_orders or 3 }} purchase orders in the period:\n\n- On-time delivery % (received within ±2 days of promised date).\n- Quality acceptance % (units accepted ÷ units inspected).\n- Average lead time vs quoted.\n- Price drift % vs prior period.\n\nRank suppliers by composite score, and call out any whose score dropped >15% vs the prior period.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    },
+    {
+      "argument_name": "min_orders",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Minimum Orders to Include",
+      "default_value": "3"
+    }
+  ]
+}

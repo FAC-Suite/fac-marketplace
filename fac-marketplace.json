@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "name": "FAC Marketplace",
+  "description": "The official packs of skills, prompts and pages for Frappe Assistant Core.",
+  "packs": [
+    "manufacturing",
+    "retail-distribution",
+    "services",
+    "healthcare",
+    "construction",
+    "education"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Resource Utilization Report",
+  "description": "Track billable utilization per consultant/employee, with bench-time and overtime flags.",
+  "template_content": "Build a resource-utilization report for **{{ team or 'all employees with role Consultant'}}** covering **{{ period_start }} to {{ period_end }}**.\n\nPer employee:\n\n- Available hours (calendar × planned working hours per day, minus public holidays and approved leave).\n- Billable hours (timesheets where the activity is billable).\n- Non-billable hours (internal projects, training, admin).\n- Utilization % = billable ÷ available.\n- Overtime hours (logged − planned).\n\nOutput a summary by team, then a per-person table sorted by utilization ascending. Flag anyone < {{ low_threshold or 60 }}% utilization (bench risk) or > {{ high_threshold or 95 }}% (burnout risk).",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    },
+    {
+      "argument_name": "team",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Team (optional)"
+    },
+    {
+      "argument_name": "low_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Low Threshold %",
+      "default_value": "60"
+    },
+    {
+      "argument_name": "high_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "High Threshold %",
+      "default_value": "95"
+    }
+  ]
+}

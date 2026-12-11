@@ -1,0 +1,16 @@
+{
+  "id": "education",
+  "title": "Education Pack",
+  "description": "Enrolment trends, fee collection, attendance and faculty workload for schools and colleges.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/education",
+  "icon": "graduation-cap",
+  "category": "Education",
+  "min_fac_version": "3.5.0",
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
+}

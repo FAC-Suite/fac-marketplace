@@ -1,0 +1,20 @@
+{
+  "title": "Quality Control Trends",
+  "description": "Analyze quality inspection data over a period and identify root-cause patterns by item, supplier, or operation.",
+  "template_content": "Analyze Quality Inspection records from **{{ period_start }}** to **{{ period_end }}**.\n\nProduce:\n\n- First-pass yield by item and by inspection point.\n- Top 5 failure modes (with counts and cost of rework/scrap).\n- Suppliers and operations correlated with above-average defect rates.\n- Trend vs the prior period of equal length — highlight statistically meaningful shifts.\n\nConclude with the single highest-leverage corrective action.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    }
+  ]
+}

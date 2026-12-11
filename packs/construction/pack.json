@@ -1,0 +1,16 @@
+{
+  "id": "construction",
+  "title": "Construction Pack",
+  "description": "Project costs, subcontractor performance, material waste and site progress for construction firms.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/construction",
+  "icon": "hard-hat",
+  "category": "Construction",
+  "min_fac_version": "3.5.0",
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
+}

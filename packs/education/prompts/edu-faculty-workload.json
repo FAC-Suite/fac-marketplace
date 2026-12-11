@@ -1,0 +1,28 @@
+{
+  "title": "Faculty Workload",
+  "description": "Teaching load per faculty: hours, sections, and student-to-faculty ratio.",
+  "template_content": "Build a faculty workload report for **{{ academic_term }}**.\n\nPer faculty member:\n\n- Course sections taught.\n- Total contact hours per week.\n- Total students taught (sum across sections).\n- Non-teaching responsibilities (committee work, administration, mentoring) where tracked.\n\nAggregate by department:\n\n- Mean / median / max contact hours.\n- Student-to-faculty ratio.\n- Faculty above the policy ceiling of {{ workload_ceiling or 18 }} contact hours / week.\n- Faculty below {{ workload_floor or 8 }} contact hours / week (utilization concern).\n",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "academic_term",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Academic Term"
+    },
+    {
+      "argument_name": "workload_ceiling",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Ceiling Hours/Week",
+      "default_value": "18"
+    },
+    {
+      "argument_name": "workload_floor",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Floor Hours/Week",
+      "default_value": "8"
+    }
+  ]
+}

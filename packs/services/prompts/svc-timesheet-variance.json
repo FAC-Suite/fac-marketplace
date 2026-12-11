@@ -1,0 +1,14 @@
+{
+  "title": "Timesheet Variance Report",
+  "description": "Compare logged hours to expected hours per consultant; flag missed submissions.",
+  "template_content": "Produce a timesheet-compliance report for the week of **{{ week_starting }}**.\n\nPer consultant:\n\n- Expected hours (planned working hours × number of working days, minus approved leave).\n- Submitted hours.\n- Missing days (no submission and not on leave).\n- Submitted-but-not-approved hours.\n\nGroup by team. Flag anyone with > 1 missing day; list each missing date.\n\nEnd with a single line: total missed billable revenue ≈ Σ(missing hours × default billable rate).",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "week_starting",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Week Starting (Mon, YYYY-MM-DD)"
+    }
+  ]
+}

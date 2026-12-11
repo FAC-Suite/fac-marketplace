@@ -1,0 +1,20 @@
+{
+  "title": "Revenue Cycle Metrics",
+  "description": "End-to-end RCM view: charge capture, claim submission, denial, and collection cycles.",
+  "template_content": "Produce a Revenue Cycle Management dashboard for **{{ period_start }} to {{ period_end }}**.\n\nMetrics:\n\n- **Charge lag**: days from service date to charge posting (mean, median, p90).\n- **Claim submission lag**: days from charge posting to claim submission.\n- **First-pass resolution rate**: claims paid without rework ÷ claims submitted.\n- **Denial rate**: % of claims denied at first submission, broken down by reason code.\n- **Net collection rate**: collected ÷ (charges − contractual adjustments).\n- **DSO**: receivables ÷ (revenue / days).\n\nCompare each metric to the prior period of equal length. Top 3 priorities for the next month.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    }
+  ]
+}

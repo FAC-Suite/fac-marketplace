@@ -1,0 +1,16 @@
+{
+  "id": "services",
+  "title": "Services Pack",
+  "description": "Project profitability, resource utilisation, time tracking and client billing for service businesses.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/services",
+  "icon": "briefcase",
+  "category": "Services",
+  "min_fac_version": "3.5.0",
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
+}

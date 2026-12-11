@@ -1,0 +1,28 @@
+{
+  "title": "Sales Forecast by SKU",
+  "description": "Project the next period's sales using a simple seasonal-naive baseline plus trend adjustment.",
+  "template_content": "Forecast sales for the next **{{ forecast_periods }}** {{ period_unit or 'weeks' }} for **{{ scope or 'all SKUs with at least 12 weeks of history' }}**.\n\nMethod:\n\n1. Pull weekly sales qty for the last 52 weeks per SKU.\n2. Baseline = same week last year × trend factor (last 13 weeks ÷ same 13 weeks last year).\n3. Confidence = high if last-13-weeks coefficient of variation < 0.3, otherwise medium/low.\n\nOutput a table sorted by forecast revenue descending. Flag any SKU where the forecast is > 2× or < 0.5× the trailing 13-week average.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "forecast_periods",
+      "argument_type": "number",
+      "is_required": 1,
+      "description": "Forecast Periods",
+      "default_value": "8"
+    },
+    {
+      "argument_name": "period_unit",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Period Unit (weeks/months)",
+      "default_value": "weeks"
+    },
+    {
+      "argument_name": "scope",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Scope (optional)"
+    }
+  ]
+}

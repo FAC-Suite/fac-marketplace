@@ -1,0 +1,28 @@
+{
+  "title": "Slow-Moving Stock Report",
+  "description": "Identify SKUs with no movement or below-threshold velocity over a configurable lookback window.",
+  "template_content": "Identify slow-moving stock as of **{{ as_of_date or 'today' }}**.\n\nDefinition: any item with on-hand qty > 0 AND total stock-out movement in the last **{{ lookback_days or 90 }}** days < **{{ velocity_threshold or 5 }}** units.\n\nFor each item:\n\n- On-hand qty across all warehouses.\n- Last sale / issue date.\n- Last received date.\n- Inventory value at current valuation rate.\n- Days since last movement.\n\nOrder by inventory value descending. Highlight any item that hasn't moved in > 180 days as a write-down candidate.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "as_of_date",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "As-of Date"
+    },
+    {
+      "argument_name": "lookback_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Lookback (days)",
+      "default_value": "90"
+    },
+    {
+      "argument_name": "velocity_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Velocity Threshold (units)",
+      "default_value": "5"
+    }
+  ]
+}

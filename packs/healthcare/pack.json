@@ -1,0 +1,16 @@
+{
+  "id": "healthcare",
+  "title": "Healthcare Pack",
+  "description": "Appointments, insurance claims, pharmacy stock and practitioner workload for healthcare providers.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/healthcare",
+  "icon": "heart-pulse",
+  "category": "Healthcare",
+  "min_fac_version": "3.5.0",
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
+}

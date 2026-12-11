@@ -1,0 +1,26 @@
+{
+  "title": "Project Profitability Analysis",
+  "description": "Compute realized vs target margin per project, including unbilled WIP and write-offs.",
+  "template_content": "Build a profitability view for project **{{ project_id or 'all active projects' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nFor each project compute:\n\n- Booked revenue (Sales Invoices linked to the project).\n- Recognised revenue (per the project's revenue recognition policy).\n- Direct labour cost = Σ(timesheet hours × cost rate).\n- Subcontractor / expense cost from Purchase Invoices linked to the project.\n- Realised margin amount and %.\n- Variance vs the project's `expected_gross_margin`.\n- Unbilled WIP (recognised revenue minus billed).\n\nFlag any project where realised margin < target − 5 percentage points, and any with unbilled WIP > 30 days old.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    },
+    {
+      "argument_name": "project_id",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Project (optional)"
+    }
+  ]
+}

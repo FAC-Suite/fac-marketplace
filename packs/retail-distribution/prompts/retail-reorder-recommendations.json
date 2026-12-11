@@ -1,0 +1,28 @@
+{
+  "title": "Reorder Recommendations",
+  "description": "Generate purchase recommendations from velocity, lead time, and safety-stock policy.",
+  "template_content": "Generate reorder recommendations for **{{ warehouse or 'all warehouses' }}**.\n\nMethod: for each item, compute average daily demand from the last **{{ velocity_window or 30 }}** days, determine reorder point = (avg daily demand × lead time) + safety stock, and recommend a Material Request when projected balance crosses the reorder point in the next **{{ horizon_days or 14 }}** days.\n\nOutput a table:\n\n- Item code, item name, current qty, avg daily demand, lead time (days), reorder point, suggested order qty, default supplier.\n\nGroup by default supplier so the buyer can issue one RFQ per supplier.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "warehouse",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Warehouse (optional)"
+    },
+    {
+      "argument_name": "velocity_window",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Velocity Window (days)",
+      "default_value": "30"
+    },
+    {
+      "argument_name": "horizon_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Horizon (days)",
+      "default_value": "14"
+    }
+  ]
+}

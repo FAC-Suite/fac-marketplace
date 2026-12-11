@@ -1,0 +1,42 @@
+{
+  "title": "Pharmacy Inventory Status",
+  "description": "Stock-out risk, expiring batches, and high-cost slow movers in the pharmacy.",
+  "template_content": "Audit pharmacy inventory as of **{{ as_of_date or 'today' }}**.\n\nProduce three sections:\n\n1. **Stock-out risk**: items with < {{ days_of_cover_threshold or 7 }} days of cover at current consumption rate. Show item, current qty, avg daily consumption (last {{ velocity_window or 30 }} days), days of cover.\n\n2. **Expiring batches**: every batch with expiry within {{ expiry_window_days or 90 }} days. Show item, batch no, qty, expiry, value at last purchase rate.\n\n3. **Slow movers > ₹{{ value_threshold or 10000 }}**: high-value items with no movement in the last 60 days.\n\nFor section 2, also recommend whether to write down (< 30 days), discount (30–60), or hold (60–90).",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "as_of_date",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "As-of Date"
+    },
+    {
+      "argument_name": "days_of_cover_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Days of Cover Threshold",
+      "default_value": "7"
+    },
+    {
+      "argument_name": "velocity_window",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Velocity Window (days)",
+      "default_value": "30"
+    },
+    {
+      "argument_name": "expiry_window_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Expiry Window (days)",
+      "default_value": "90"
+    },
+    {
+      "argument_name": "value_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Value Threshold (₹)",
+      "default_value": "10000"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Inventory Turnover Analysis",
+  "description": "Compute turnover ratio and days-of-inventory by item or item group, ranking the bottom and top performers.",
+  "template_content": "Compute inventory turnover for the period **{{ period_start }} to {{ period_end }}**{% if item_group %} restricted to item group **{{ item_group }}**{% endif %}.\n\nFor each item:\n\n- Cost of Goods Sold (period).\n- Average inventory value (mean of opening and closing valuation).\n- Turnover ratio = COGS ÷ Avg Inventory.\n- Days of inventory = 365 ÷ turnover.\n\nOutput:\n\n1. Top 10 by turnover (fast-movers).\n2. Bottom 10 by turnover (slow-movers worth flagging).\n3. Items with > {{ excess_days or 90 }} days of cover — list with cost tied up.\n\nRecommend two concrete actions: discount candidates and reorder-policy candidates.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    },
+    {
+      "argument_name": "item_group",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Item Group (optional)"
+    },
+    {
+      "argument_name": "excess_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Excess Threshold (days)",
+      "default_value": "90"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Capacity Planning",
+  "description": "Roll up planned production load by work center against available capacity for a forward-looking period.",
+  "template_content": "Build a capacity plan for the next **{{ horizon_weeks }}** weeks.\n\nFor each work center:\n\n- Available hours (calendar × shift pattern × planned downtime).\n- Loaded hours from confirmed Work Orders + Production Plans.\n- Utilization % per week.\n- Weeks where load exceeds 95% of capacity (flag overload risk).\n- Weeks below 60% utilization (flag underuse for sales push).\n\nEnd with concrete recommendations: where to add a shift, where to defer, what to outsource.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "horizon_weeks",
+      "argument_type": "number",
+      "is_required": 1,
+      "description": "Horizon (weeks)",
+      "default_value": "8"
+    }
+  ]
+}

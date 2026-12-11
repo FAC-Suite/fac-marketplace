@@ -1,0 +1,20 @@
+{
+  "title": "Stock Aging Buckets",
+  "description": "Bucket on-hand inventory by age (0-30, 31-60, 61-90, 90+) and quantify capital tied up per bucket.",
+  "template_content": "Build a stock-aging report for **{{ warehouse or 'all warehouses' }}** as of **{{ as_of_date or 'today' }}**.\n\nBucket each on-hand unit by days since receipt (use FIFO assumption from Stock Ledger Entries):\n\n- 0–30 days\n- 31–60 days\n- 61–90 days\n- 91–180 days\n- 180+ days\n\nOutput:\n\n1. Bucket totals: qty + valuation.\n2. Top 10 items in the 90+ bucket by value.\n3. Bucket distribution by Item Group, as a percentage of total value.\n4. Any items > 180 days old — flag for write-down review.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "warehouse",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Warehouse"
+    },
+    {
+      "argument_name": "as_of_date",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "As-of Date"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Material Waste Analysis",
+  "description": "Compare BOQ vs actual material consumption per project; surface waste hot-spots.",
+  "template_content": "Analyse material waste for project **{{ project_id }}** from start to **{{ as_of_date or 'today' }}**.\n\nFor each material:\n\n- BOQ qty (planned).\n- Actual issued qty.\n- Variance qty and % over BOQ.\n- Variance value at average issue rate.\n- Likely cause class (over-ordering, breakage, theft, scope change) — flag based on Stock Entry purposes and rework records.\n\nRank by variance value descending. Materials with > {{ waste_threshold or 8 }}% variance get a recommended action: tighten cut-list, switch to bulk packs, or audit storage.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "project_id",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Project ID"
+    },
+    {
+      "argument_name": "as_of_date",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "As-of Date"
+    },
+    {
+      "argument_name": "waste_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Waste Threshold %",
+      "default_value": "8"
+    }
+  ]
+}

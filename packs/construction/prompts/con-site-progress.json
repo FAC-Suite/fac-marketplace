@@ -1,0 +1,20 @@
+{
+  "title": "Site Progress Report",
+  "description": "Weekly site progress with task completion, manpower deployed, and slippage notes.",
+  "template_content": "Produce a weekly site progress report for project **{{ project_id }}** for the week of **{{ week_starting }}**.\n\nSections:\n\n1. **Headline metrics**: % complete this week vs planned, cumulative % complete, days behind/ahead vs baseline.\n2. **Tasks completed this week** with planned vs actual end dates.\n3. **Tasks scheduled this week, not done** with reason codes.\n4. **Manpower deployed**: average crew size, peak crew, overtime hours.\n5. **Material delivered vs planned**: top 5 lines.\n6. **Risks / blockers** open this week.\n7. **Look-ahead** — next 2 weeks of critical-path tasks.\n\nTone: factual, suitable for a client weekly status email.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "project_id",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Project ID"
+    },
+    {
+      "argument_name": "week_starting",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Week Starting (Mon)"
+    }
+  ]
+}

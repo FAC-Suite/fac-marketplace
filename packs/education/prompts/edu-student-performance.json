@@ -1,0 +1,27 @@
+{
+  "title": "Student Performance Cohort",
+  "description": "Aggregate performance across assessments by cohort, subject, and instructor.",
+  "template_content": "Analyse student assessment results for **{{ academic_term }}** {% if program %}in **{{ program }}**{% endif %}.\n\nPer subject:\n\n- Mean / median / IQR scores.\n- Pass rate (≥ {{ pass_threshold or 40 }}%).\n- Distinction rate (≥ 75%).\n- Year-on-year comparison.\n- Distribution skew commentary (left-skewed = mass clustered high, right-skewed = mass clustered low).\n\nPer instructor (where multiple sections of the same subject):\n\n- Section-level mean and pass rate, with significance flag if differences exceed normal variance.\n\n**Do not** make claims about individual student capability; keep all output at cohort or section level.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "academic_term",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Academic Term"
+    },
+    {
+      "argument_name": "program",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Program (optional)"
+    },
+    {
+      "argument_name": "pass_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Pass Threshold %",
+      "default_value": "40"
+    }
+  ]
+}

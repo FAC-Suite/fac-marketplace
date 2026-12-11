@@ -1,0 +1,14 @@
+{
+  "title": "Engagement Health Check",
+  "description": "Score active engagements on schedule, budget, satisfaction, and risk indicators.",
+  "template_content": "Run a health check on active engagements as of **{{ as_of_date or 'today' }}**.\n\nFor each active project, score on a R/A/G scale:\n\n- **Schedule**: green if within ±5% of plan, amber if within ±15%, red otherwise.\n- **Budget**: green if actual cost < 90% of expected at this point, amber 90–105%, red > 105%.\n- **Quality**: based on open issues / change requests not closed within SLA.\n- **Client satisfaction**: latest CSAT score, or 'unmeasured' if none in last 90 days.\n\nOutput a sortable table, then highlight every red engagement with a one-line commentary and a recommended intervention (re-baseline / staff swap / scope change / executive escalation).",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "as_of_date",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "As-of Date"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "manufacturing",
+  "title": "Manufacturing Pack",
+  "description": "BOM costing, production efficiency, material planning and quality trends for manufacturers.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/manufacturing",
+  "icon": "factory",
+  "category": "Manufacturing",
+  "min_fac_version": "3.5.0",
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
+}

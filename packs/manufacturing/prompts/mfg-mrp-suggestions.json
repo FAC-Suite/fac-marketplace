@@ -1,0 +1,22 @@
+{
+  "title": "Material Requirements Planning",
+  "description": "Generate MRP-style purchase and production suggestions from current demand, on-hand stock, and pending orders.",
+  "template_content": "Run a Material Requirements check for the next **{{ horizon_days }}** days.\n\nProcess the demand from confirmed Sales Orders and Production Plans, net against on-hand stock and open Purchase Orders / Work Orders, and produce:\n\n1. Items at risk of stock-out, with the date the projected balance crosses zero.\n2. Suggested Material Requests grouped by default supplier.\n3. Suggested Work Orders for sub-assemblies, sequenced by lead time.\n4. Items with excess inventory (>{{ excess_threshold or 60 }} days of cover).\n\nOrder the output by financial impact descending.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "horizon_days",
+      "argument_type": "number",
+      "is_required": 1,
+      "description": "Planning Horizon (days)",
+      "default_value": "30"
+    },
+    {
+      "argument_name": "excess_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Excess Cover (days)",
+      "default_value": "60"
+    }
+  ]
+}

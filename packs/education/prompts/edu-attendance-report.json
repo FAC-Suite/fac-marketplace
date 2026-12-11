@@ -1,0 +1,33 @@
+{
+  "title": "Attendance Report",
+  "description": "Class-level and student-level attendance with chronic-absenteeism flags.",
+  "template_content": "Build an attendance report for **{{ period_start }} to {{ period_end }}** {% if program %}restricted to **{{ program }}**{% endif %}.\n\nSections:\n\n1. **Class-level summary**: average attendance % per class, ranked.\n2. **Chronic absenteeism**: any student with attendance < {{ chronic_threshold or 75 }}% in the period.\n3. **Day-of-week patterns**: attendance % by weekday.\n4. **Comparison vs prior period**: classes with > 5pp drop are flagged.\n\nFor chronic absenteeism, sort by % ascending and group by class teacher to enable counsellor outreach.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    },
+    {
+      "argument_name": "program",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Program (optional)"
+    },
+    {
+      "argument_name": "chronic_threshold",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Chronic Threshold %",
+      "default_value": "75"
+    }
+  ]
+}

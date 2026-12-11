@@ -1,0 +1,21 @@
+{
+  "title": "Customer Segmentation (RFM)",
+  "description": "Classify customers into RFM segments and surface actionable segments (champions, at-risk, lost).",
+  "template_content": "Perform an RFM segmentation as of **{{ as_of_date or 'today' }}** using the last **{{ window_days or 365 }}** days of Sales Invoice data.\n\nFor every active customer, compute:\n\n- **R**ecency = days since last invoice.\n- **F**requency = invoice count in the window.\n- **M**onetary = total invoiced (net of taxes & returns).\n\nScore each on a 1–5 scale (5 best). Combined RFM segments to flag:\n\n- **Champions** (R≥4, F≥4, M≥4)\n- **At-Risk** (R≤2, F≥3, M≥3) — past-good customers slipping\n- **Lost** (R=1, F=1)\n- **New & Promising** (R=5, F=1, M≥3)\n\nReturn segment counts + the top 20 names per actionable segment.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "as_of_date",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "As-of Date"
+    },
+    {
+      "argument_name": "window_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Window (days)",
+      "default_value": "365"
+    }
+  ]
+}

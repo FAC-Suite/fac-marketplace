@@ -1,0 +1,27 @@
+{
+  "title": "Margin Analysis by Category",
+  "description": "Break out gross margin % by item group and territory; highlight margin-erosion trends.",
+  "template_content": "Build a margin analysis for **{{ period_start }} to {{ period_end }}**.\n\nFor each Item Group:\n\n- Net revenue (after discounts).\n- Cost of Goods Sold (using valuation rate at sale date).\n- Gross margin amount and %.\n- Top 3 SKUs by margin contribution.\n- Trend vs prior comparable period (margin % delta in basis points).\n\n{% if include_territory %}Also break each row by territory.{% endif %}\n\nHighlight any category where margin % dropped > 200 bps with a one-line hypothesis (price erosion, COGS spike, mix shift).",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "period_start",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period Start"
+    },
+    {
+      "argument_name": "period_end",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Period End"
+    },
+    {
+      "argument_name": "include_territory",
+      "argument_type": "boolean",
+      "is_required": 0,
+      "description": "Break by Territory",
+      "default_value": "false"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "BOM Cost Analysis",
+  "description": "Break down a Bill of Materials into raw-material, sub-assembly, and overhead cost components, and flag the line items driving the largest variances.",
+  "template_content": "Analyze the Bill of Materials for **{{ item_code }}**.\n\nPull the latest BOM from ERPNext and produce:\n\n1. Total cost broken down by raw materials, sub-assemblies, operations, and scrap.\n2. Cost per unit at the current exchange rate, with a comparison to the previous valuation.\n3. Top 5 cost-driver items (by absolute value and by % of total).\n4. Any items where the standard rate has drifted >10% from the last valuation.\n\n{% if include_alternatives %}Also suggest cheaper alternative suppliers or substitute items where margin allows.{% endif %}\n\nReturn a concise summary first, then the detailed table.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "item_code",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Finished Item Code"
+    },
+    {
+      "argument_name": "include_alternatives",
+      "argument_type": "boolean",
+      "is_required": 0,
+      "description": "Include Alternatives",
+      "default_value": "false"
+    }
+  ]
+}

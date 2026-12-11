@@ -1,0 +1,20 @@
+{
+  "title": "Course Profitability",
+  "description": "Revenue, cost, and margin per course or program; drop / merge candidates.",
+  "template_content": "Compute profitability per course / program for **{{ academic_year }}**.\n\nPer course:\n\n- Tuition revenue (after concessions and refunds).\n- Direct cost: faculty cost (Σ contact hours × rate) + lab / consumable cost.\n- Allocated overhead (using the policy: {{ overhead_allocation_basis or 'per-student-share' }}).\n- Gross margin amount and %.\n- Enrollment vs minimum-viable cohort size.\n\nRecommend:\n\n- **Drop candidates**: courses with negative margin AND below MVP cohort.\n- **Merge candidates**: similar low-enrollment courses that can be combined.\n- **Scale candidates**: high-margin courses with waitlists.\n",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "academic_year",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Academic Year"
+    },
+    {
+      "argument_name": "overhead_allocation_basis",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Overhead Allocation Basis"
+    }
+  ]
+}
