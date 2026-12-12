@@ -30,7 +30,8 @@ packs/<folder>/prompts/<id>.json     one prompt template and its arguments
 packs/<folder>/pages/<slug>/         page.json, index.html, script.js, style.css, preview.png
 ```
 
-The full format is described in the FAC documentation under *Internals → Marketplace*.
+To build a repo of your own, follow [CREATE-A-REPO.md](CREATE-A-REPO.md). The full format is
+described in the FAC documentation under *Internals → Marketplace*.
 
 ## Page previews
 
