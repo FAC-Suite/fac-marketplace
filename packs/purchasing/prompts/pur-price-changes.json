@@ -1,0 +1,28 @@
+{
+  "title": "Purchase price changes",
+  "description": "Items whose buying price moved, and what the change costs at current volumes.",
+  "template_content": "Find items{% if company %} for {{ company }}{% endif %} whose purchase price changed by more than {{ threshold_percent }}% over the last {{ months }} months.\n\nUse Item-wise Purchase History. Compare the latest price with the average of the earlier purchases in the period, in company currency per stock unit. Show item, supplier, earlier price, latest price, change, and the yearly effect at the quantity bought in the period.\n\nList rises first. Note where another supplier sold the same item cheaper in the same period.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "months",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Months to look back",
+      "default_value": "6"
+    },
+    {
+      "argument_name": "threshold_percent",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Smallest change to report, in percent",
+      "default_value": "5"
+    }
+  ]
+}

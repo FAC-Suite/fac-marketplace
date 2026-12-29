@@ -1,0 +1,33 @@
+{
+  "title": "Profit and loss changes",
+  "description": "What moved in profit and loss against the period before, and which entries caused it.",
+  "template_content": "Explain how profit and loss{% if company %} for {{ company }}{% endif %} changed for {{ from_date }} to {{ to_date }} against the period of the same length just before it.\n\nUse the Profit and Loss Statement report. Show income, expense and net profit for both periods, then the accounts that changed by more than {{ threshold_percent }}%, largest amount first.\n\nFor the biggest five, open the ledger and name the vouchers or parties behind the change. Keep what the records show separate from what you infer.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "from_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "From date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "to_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "To date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "threshold_percent",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Smallest change to report, in percent",
+      "default_value": "10"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

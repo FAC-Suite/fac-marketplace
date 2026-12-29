@@ -1,0 +1,32 @@
+{
+  "title": "Supplier delivery record",
+  "description": "On-time delivery, lateness and rejections for each supplier over a period.",
+  "template_content": "Measure supplier delivery{% if company %} for {{ company }}{% endif %} for purchase order lines required between {{ from_date }} and {{ to_date }}{% if supplier %}, for supplier {{ supplier }}{% endif %}.\n\nA line is on time when its full quantity arrived by its Required By date. Take arrival dates from the Purchase Receipt, or from a Purchase Invoice with Update Stock. For each supplier show lines due, share on time, average days late and share of quantity rejected.\n\nDo not rank suppliers with fewer than three lines. Say how many lines you could not date.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "from_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "From date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "to_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "To date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "supplier",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Supplier (leave empty for all)"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

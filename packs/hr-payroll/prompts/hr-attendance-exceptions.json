@@ -1,0 +1,26 @@
+{
+  "title": "Attendance exceptions",
+  "description": "Absences, late arrivals, early exits and gaps for a month, to check before payroll.",
+  "template_content": "List attendance exceptions{% if company %} for {{ company }}{% endif %} for {{ month }}{% if department %}, {{ department }} department{% endif %}.\n\nInclude: absences, late entries, early exits, half days, working days with no record at all (excluding each employee's holidays), and check-ins with no matching check-out.\n\nShow one row per employee with counts and dates, most exceptions first. State the facts only, so their manager can follow up. Finish with what should be fixed before payroll is run.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "month",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Month (YYYY-MM)"
+    },
+    {
+      "argument_name": "department",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Department"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

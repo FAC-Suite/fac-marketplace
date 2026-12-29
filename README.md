@@ -17,8 +17,10 @@ tagged.
 | Healthcare Pack (needs Frappe Health) | Healthcare | 4 | 6 | |
 | Construction Pack | Construction | 4 | 6 | |
 | Education Pack (needs Frappe Education) | Education | 4 | 6 | |
-| HR & Payroll Pack | HR & Payroll | | | Who's out (needs Frappe HR) |
-| Accounting Pack | Accounting | | | Overdue receivables |
+| HR & Payroll Pack (needs Frappe HR) | HR & Payroll | 1 | 6 | Who's out |
+| Accounting Pack | Accounting | 1 | 5 | Overdue receivables |
+| Sales & CRM Pack | Sales & CRM | 1 | 6 | |
+| Purchasing Pack | Purchasing | 1 | 6 | |
 
 ## Layout
 

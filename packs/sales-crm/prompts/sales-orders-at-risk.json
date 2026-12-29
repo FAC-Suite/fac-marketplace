@@ -1,0 +1,21 @@
+{
+  "title": "Orders at risk",
+  "description": "Sales orders that are late or nearly due and not fully delivered, and which can ship now.",
+  "template_content": "Show the sales orders{% if company %} for {{ company }}{% endif %} at risk of missing delivery.\n\nUse the Sales Order Analysis report, with an order date range wide enough to include old unfinished orders. Leave out orders that are Closed or On Hold. List order lines with a pending quantity where the delivery date has passed, or falls within the next {{ warn_days }} days.\n\nGroup by customer and show order, item, pending quantity, days late and the value still to deliver. Check stock (Bin) and say which late lines have enough on hand to ship now. End with the customers to call today.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "warn_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Also show lines due within this many days",
+      "default_value": "7"
+    }
+  ]
+}

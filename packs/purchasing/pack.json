@@ -1,0 +1,15 @@
+{
+  "id": "purchasing",
+  "title": "Purchasing Pack",
+  "description": "Prompts for buyers: late orders, waiting requests, supplier delivery, price changes and quotes.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/purchasing",
+  "icon": "shopping-cart",
+  "category": "Purchasing",
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
+}

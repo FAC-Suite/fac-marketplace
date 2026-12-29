@@ -1,0 +1,26 @@
+{
+  "title": "Compare supplier quotes",
+  "description": "Quotations for one request or item side by side, with a recommendation.",
+  "template_content": "Compare supplier quotations{% if company %} for {{ company }}{% endif %}{% if request_for_quotation %} against request {{ request_for_quotation }}{% endif %}{% if item_code %} for item {{ item_code }}{% endif %}.\n\nUse the Supplier Quotation Comparison report. If neither a request nor an item is given, ask which one. Compare price per stock unit in company currency, lead time, validity date and quantity offered. For each supplier add whether they are on hold and how punctual their past deliveries were.\n\nMark expired quotations. Recommend one and say what would change your choice. Do not create an order.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "request_for_quotation",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Request for Quotation"
+    },
+    {
+      "argument_name": "item_code",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Item code"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Sales performance",
+  "description": "Sales for a period against the period before, by sales person, territory or customer.",
+  "template_content": "Report sales{% if company %} for {{ company }}{% endif %} from {{ from_date }} to {{ to_date }}, by {{ by }}, against the period of the same length just before it.\n\n{% if by == \"Sales person\" %}Use the Sales Person-wise Transaction Summary report on Sales Invoice, which splits each sale by allocated percentage.{% else %}Use the Sales Analytics report on Sales Invoice.{% endif %}\n\nShow this period, the previous one and the change, largest first. State whether amounts include tax, and count credit notes against sales. Name the three biggest rises and falls, and what drove each one (customer or item).",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "from_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "From date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "to_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "To date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "by",
+      "argument_type": "select",
+      "is_required": 0,
+      "description": "Group by",
+      "default_value": "Sales person",
+      "allowed_values": "Sales person,Territory,Customer group,Customer"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

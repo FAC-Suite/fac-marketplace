@@ -1,0 +1,15 @@
+{
+  "title": "Lead follow-up",
+  "description": "Leads nobody has touched lately, by owner, with drafts for the most promising.",
+  "template_content": "Find leads waiting for a follow-up.\n\nTake Leads with status Lead, Open, Replied or Interested that have not been updated in {{ days }} days. Group them by `lead_owner`, with unassigned leads first. For each show the name, company, source, status, days waiting and whether any email or call is logged.\n\nFor the five most promising, say why and draft a short first or follow-up message. Do not send anything.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Days without an update",
+      "default_value": "7"
+    }
+  ]
+}

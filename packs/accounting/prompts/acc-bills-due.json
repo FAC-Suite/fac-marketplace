@@ -1,0 +1,21 @@
+{
+  "title": "Bills falling due",
+  "description": "Supplier bills overdue or due soon, against the money in the bank.",
+  "template_content": "Show supplier bills{% if company %} for {{ company }}{% endif %} that are overdue or due in the next {{ days }} days.\n\nUse the Accounts Payable report. Keep bills on hold, and suppliers on hold for payments, out of the proposal and list them separately with the reason. Compare the total with current bank and cash account balances.\n\nPropose a payment order for this period: overdue first, then by due date. Do not create any payments.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Days ahead to include",
+      "default_value": "14"
+    }
+  ]
+}

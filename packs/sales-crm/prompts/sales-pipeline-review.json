@@ -1,0 +1,21 @@
+{
+  "title": "Pipeline review",
+  "description": "Open opportunities by stage and owner, what should close soon, and what has gone stale.",
+  "template_content": "Review the open sales pipeline{% if company %} for {{ company }}{% endif %}.\n\nUse Opportunities with status Open, Quotation or Replied. Show:\n\n1. Count and value by sales stage, in company currency (`base_opportunity_amount`).\n2. Count and value by `opportunity_owner`.\n3. What is expected to close this month and next, and what is already past its `expected_closing` date.\n4. Opportunities not updated in the last {{ stale_days }} days.\n\nSay how many have no amount or no expected closing date instead of counting them as zero. Start with the three things to act on this week.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "stale_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Days without an update before it is stale",
+      "default_value": "30"
+    }
+  ]
+}

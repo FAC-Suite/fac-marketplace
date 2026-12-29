@@ -1,11 +1,15 @@
 {
   "id": "accounting",
   "title": "Accounting Pack",
-  "description": "Pages for accounts teams: overdue customer invoices by customer and age.",
-  "version": "1.0.0",
+  "description": "Prompts and a page for accounts teams: collections, bills due, month end and bank matching.",
+  "version": "1.1.0",
   "author": "FAC Suite",
   "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/accounting",
   "icon": "receipt",
   "category": "Accounting",
-  "requires": {"apps": ["erpnext"]}
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
 }

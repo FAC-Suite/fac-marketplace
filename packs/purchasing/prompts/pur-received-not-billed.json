@@ -1,0 +1,14 @@
+{
+  "title": "Received but not billed",
+  "description": "Goods received with no supplier invoice against them, oldest first.",
+  "template_content": "Show goods received{% if company %} for {{ company }}{% endif %} that have not been billed.\n\nUse the Received Items To Be Billed report, as of today. Group by supplier and age each line from its receipt date, oldest and largest first.\n\nFor anything older than 30 days, check whether an invoice from that supplier for a matching amount was entered without linking it to the receipt. Those risk being accrued or paid twice.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

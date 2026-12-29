@@ -1,0 +1,14 @@
+{
+  "title": "Requests waiting to be ordered",
+  "description": "Purchase requests not yet ordered, grouped into suggested orders by supplier.",
+  "template_content": "List purchase requests{% if company %} for {{ company }}{% endif %} that are not fully ordered.\n\nUse the Requested Items to Order and Receive report. Show overdue lines first, then by Required By date, with requester, item, quantity still to order and warehouse.\n\nThen suggest how to group them into purchase orders, using each item's most recent supplier and rate from Item-wise Purchase History. List items with no purchase history separately. Do not create any orders until I confirm.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

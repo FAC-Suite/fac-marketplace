@@ -1,0 +1,15 @@
+{
+  "title": "Customers gone quiet",
+  "description": "Customers who used to buy and have stopped, ranked by what they were worth.",
+  "template_content": "Find customers who have stopped buying.\n\nRun the Inactive Customers report on Sales Invoice with {{ days }} days since the last order. It lists only customers who have bought before. Rank them by total order value.\n\nFor the top ten show what they used to buy, how often they bought before going quiet, their last invoice date, and whether an open quotation or opportunity already exists. Suggest one reason to get back in touch with each, based only on their records.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Days since the last invoice",
+      "default_value": "90"
+    }
+  ]
+}

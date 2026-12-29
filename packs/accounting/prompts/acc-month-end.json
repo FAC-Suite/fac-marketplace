@@ -1,0 +1,20 @@
+{
+  "title": "Month-end checks",
+  "description": "What is still open before the month can be closed.",
+  "template_content": "Check whether the books{% if company %} for {{ company }}{% endif %} are ready to close for {{ month }}.\n\nReport each of these with a count, value and the first few records:\n\n1. Draft invoices, payments and journal entries dated in the month.\n2. Unreconciled bank transactions and unallocated payments.\n3. Received Items To Be Billed and Delivered Items To Be Billed.\n4. Balances left in temporary or suspense accounts.\n5. Whether the month is already frozen or closed by an accounting period.\n\nEnd with a short to-do list in the order it should be done. Do not submit, cancel or post anything.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "month",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Month (YYYY-MM)"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

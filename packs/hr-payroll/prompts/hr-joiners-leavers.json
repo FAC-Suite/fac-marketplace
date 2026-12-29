@@ -1,0 +1,26 @@
+{
+  "title": "Joiners and leavers",
+  "description": "Headcount movement and attrition for a period, by department.",
+  "template_content": "Report headcount movement{% if company %} for {{ company }}{% endif %} from {{ from_date }} to {{ to_date }}.\n\nShow headcount at the start and end, joiners, leavers and attrition (leavers divided by average headcount), overall and by department. For leavers add length of service and the recorded reason from the employee record or exit interview, and say how many have none.\n\nPoint out departments or designations that lose people faster than the rest.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "from_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "From date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "to_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "To date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

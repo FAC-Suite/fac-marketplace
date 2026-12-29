@@ -1,0 +1,21 @@
+{
+  "title": "Collections list",
+  "description": "Who owes money past due, how old it is, and a reminder for the largest.",
+  "template_content": "Prepare a collections list{% if company %} for {{ company }}{% endif %} as of today.\n\nUse the Accounts Receivable report, so unallocated payments and credit notes are netted. Keep customers with amounts more than {{ overdue_days }} days overdue. Show total overdue, age buckets, oldest invoice and last payment date, largest first.\n\nCheck recent comments and emails for disputes or promises to pay, and mention them. For the top five draft a polite reminder that lists the invoices. Do not send anything.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "overdue_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Minimum days overdue",
+      "default_value": "1"
+    }
+  ]
+}

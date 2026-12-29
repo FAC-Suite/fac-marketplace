@@ -1,0 +1,26 @@
+{
+  "title": "Leave balances",
+  "description": "Who is holding a lot of leave, who has run out, and what is still waiting for approval.",
+  "template_content": "Review leave balances{% if company %} for {{ company }}{% endif %}{% if department %} in the {{ department }} department{% endif %}{% if leave_type %} for {{ leave_type }}{% endif %}.\n\nUse the Employee Leave Balance report for the current leave period, active employees only. Show the highest balances (at risk of lapsing), balances at or below zero, and open requests that have not yet reduced a balance.\n\nSummarise by department. Note which leave types carry forward and when the period ends.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "department",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Department"
+    },
+    {
+      "argument_name": "leave_type",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Leave type"
+    }
+  ]
+}

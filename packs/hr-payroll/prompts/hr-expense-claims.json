@@ -1,0 +1,26 @@
+{
+  "title": "Expense claims review",
+  "description": "Claims for a period by type and department, what is unpaid, and possible duplicates.",
+  "template_content": "Review expense claims{% if company %} for {{ company }}{% endif %} from {{ from_date }} to {{ to_date }}.\n\nShow claimed and sanctioned totals by expense type and by department, approved claims still unpaid (Unpaid Expense Claim report), and claims that look like duplicates: same employee, date and amount.\n\nDescribe possible duplicates as items to check, not as wrongdoing.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "from_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "From date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "to_date",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "To date (YYYY-MM-DD)"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Bank reconciliation status",
+  "description": "What is unmatched between the bank and the books, with likely matches.",
+  "template_content": "Show what is unreconciled{% if company %} for {{ company }}{% endif %}{% if bank_account %} for bank account {{ bank_account }}{% endif %} up to today.\n\nList Bank Transactions with an unallocated amount, and submitted Payment Entries and Journal Entries on the bank account with no clearance date. Use the Bank Reconciliation Statement report for the difference between book and bank balance.\n\nSuggest likely matches by amount, date and reference, and say how sure you are of each. Do not reconcile anything.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "bank_account",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Bank account (leave empty for all)"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

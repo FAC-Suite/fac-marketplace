@@ -1,0 +1,21 @@
+{
+  "title": "Quotation follow-up",
+  "description": "Quotations that lapsed or are about to, with a follow-up message for the largest ones.",
+  "template_content": "Find the quotations{% if company %} for {{ company }}{% endif %} that need a follow-up.\n\nFrom submitted quotations with status Open, Replied or Expired, list:\n\n1. Expiring in the next {{ expiring_in_days }} days.\n2. Past `valid_till` but still marked Open or Replied.\n3. Expired in the last 30 days.\n\nFor each show the customer or lead (`party_name`), date, valid till and value in company currency, largest first. For the five largest, suggest the next step and draft a short follow-up message. Do not send anything.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "expiring_in_days",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Days ahead to look",
+      "default_value": "14"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Waiting approvals",
+  "description": "Leave requests and expense claims still waiting for a decision, by approver.",
+  "template_content": "List what is waiting for approval in HR{% if company %} for {{ company }}{% endif %}.\n\nInclude Leave Applications with status Open and Expense Claims not yet approved or rejected. Group by approver, oldest first, and put leave that starts within the next seven days at the top.\n\nFor each leave request show whether the balance covers it and who else in the department is away on those dates. Do not approve or reject anything.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

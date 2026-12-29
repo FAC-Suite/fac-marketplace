@@ -1,0 +1,20 @@
+{
+  "title": "Late purchase orders",
+  "description": "Order lines past their required date, by supplier, with a chaser for each.",
+  "template_content": "Show purchase order lines{% if company %} for {{ company }}{% endif %} that are past their Required By date and not fully received{% if supplier %}, for supplier {{ supplier }}{% endif %}.\n\nLeave out orders that are Closed or On Hold. Group by supplier and show order, item, pending quantity, pending value in company currency and days late, worst first. Where a line came from a Material Request or a Sales Order, name it so the person waiting can be told.\n\nFor each of the three worst suppliers, draft a short chaser email that lists their late lines. Do not send anything.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    },
+    {
+      "argument_name": "supplier",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Supplier (leave empty for all)"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Payroll check",
+  "description": "Compare a month's salary slips with the month before and explain every large difference.",
+  "template_content": "Check payroll{% if company %} for {{ company }}{% endif %} for {{ month }} against the month before.\n\nUse Salary Slips, draft and submitted. Report:\n\n1. Active employees with no slip, allowing for those who joined or left during the month.\n2. Net pay that changed by more than {{ threshold_percent }}%, with the reason from payment days, leave without pay, a new salary structure assignment or additional salary.\n3. Zero or negative net pay, and slips marked Withheld.\n4. Totals by department for both months.\n\nAnything you cannot explain from the records, mark as needing review. Salaries are confidential: keep individual figures to the exceptions list.",
+  "rendering_engine": "Jinja2",
+  "arguments": [
+    {
+      "argument_name": "month",
+      "argument_type": "string",
+      "is_required": 1,
+      "description": "Month (YYYY-MM)"
+    },
+    {
+      "argument_name": "threshold_percent",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Smallest change to report, in percent",
+      "default_value": "10"
+    },
+    {
+      "argument_name": "company",
+      "argument_type": "string",
+      "is_required": 0,
+      "description": "Company (leave empty for your default company)"
+    }
+  ]
+}

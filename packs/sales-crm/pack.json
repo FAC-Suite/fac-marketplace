@@ -1,0 +1,15 @@
+{
+  "id": "sales-crm",
+  "title": "Sales & CRM Pack",
+  "description": "Prompts for sales teams: pipeline, quotations, orders at risk, lapsed customers and performance.",
+  "version": "1.0.0",
+  "author": "FAC Suite",
+  "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/sales-crm",
+  "icon": "chart-line",
+  "category": "Sales & CRM",
+  "requires": {
+    "apps": [
+      "erpnext"
+    ]
+  }
+}
