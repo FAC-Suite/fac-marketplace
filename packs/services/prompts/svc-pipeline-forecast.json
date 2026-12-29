@@ -1,7 +1,7 @@
 {
   "title": "Sales Pipeline Forecast",
   "description": "Weighted-pipeline forecast against quarterly target, with deal-by-deal commentary.",
-  "template_content": "Produce a weighted pipeline forecast for **{{ period_label or 'the current quarter' }}**.\n\nFor each Opportunity with `expected_closing` in the period:\n\n- Account / contact / amount / stage / probability.\n- Weighted value = amount × probability.\n- Days in current stage and last activity date.\n\nAggregate:\n\n1. Pipeline coverage ratio = (sum of weighted) ÷ (target − closed-won).\n2. Stage funnel: count and value at each stage.\n3. At-risk deals: > 30 days in stage with no recent activity.\n4. Commit / best-case / worst-case bands.\n\nConclude with a one-paragraph narrative for the sales-leader 1:1.",
+  "template_content": "Produce a weighted pipeline forecast for **{{ period_label or 'the current quarter' }}**.\n\nFor each Opportunity with `expected_closing` in the period:\n\n- Account / contact / amount / stage / probability.\n- Weighted value = amount × probability.\n- Days in current stage and last activity date.\n\nAggregate:\n\n1. Pipeline coverage ratio = (sum of weighted) ÷ (target − closed-won). If no sales target is recorded, ask for one.\n2. Stage funnel: count and value at each stage.\n3. At-risk deals: > 30 days in stage with no recent activity.\n4. Commit / best-case / worst-case bands.\n\nConclude with a one-paragraph narrative for the sales-leader 1:1.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

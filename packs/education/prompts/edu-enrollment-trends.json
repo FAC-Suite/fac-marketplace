@@ -1,7 +1,7 @@
 {
   "title": "Student Enrollment Trends",
   "description": "Term-over-term enrollment by program / grade, with retention and conversion funnel.",
-  "template_content": "Analyse student enrollment for **{{ academic_year or 'the current academic year' }}**.\n\nPer program / grade:\n\n- Applications received, applications accepted, students enrolled.\n- Conversion ratios at each stage.\n- New vs returning student split.\n- Trend vs the prior {{ comparison_years or 2 }} academic years.\n- Geography / feeder-school mix where available.\n\n{% if include_dropouts %}Also include withdrawals and the reasons cited at exit interview.{% endif %}\n\nHighlight programs with > 10% YoY decline (action: marketing/curriculum review) or > 20% growth (action: capacity planning).",
+  "template_content": "Analyse student enrollment for **{{ academic_year or 'the current academic year' }}**.\n\nPer program / grade:\n\n- Applications received, applications accepted, students enrolled.\n- Conversion ratios at each stage.\n- New vs returning student split.\n- Trend vs the prior {{ comparison_years or 2 }} academic years.\n- Geography / feeder-school mix where available.\n\n{% if include_dropouts %}Also include withdrawals and the reasons given, where the site records them.{% endif %}\n\nHighlight programs with > 10% YoY decline (action: marketing/curriculum review) or > 20% growth (action: capacity planning).",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

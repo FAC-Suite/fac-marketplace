@@ -1,7 +1,7 @@
 {
   "title": "Site Progress Report",
   "description": "Weekly site progress with task completion, manpower deployed, and slippage notes.",
-  "template_content": "Produce a weekly site progress report for project **{{ project_id }}** for the week of **{{ week_starting }}**.\n\nSections:\n\n1. **Headline metrics**: % complete this week vs planned, cumulative % complete, days behind/ahead vs baseline.\n2. **Tasks completed this week** with planned vs actual end dates.\n3. **Tasks scheduled this week, not done** with reason codes.\n4. **Manpower deployed**: average crew size, peak crew, overtime hours.\n5. **Material delivered vs planned**: top 5 lines.\n6. **Risks / blockers** open this week.\n7. **Look-ahead** — next 2 weeks of critical-path tasks.\n\nTone: factual, suitable for a client weekly status email.",
+  "template_content": "Produce a weekly site progress report for project **{{ project_id }}** for the week of **{{ week_starting }}**.\n\nSections:\n\n1. **Headline metrics**: % complete this week vs planned, cumulative % complete, days behind/ahead of the expected dates.\n2. **Tasks completed this week** with planned vs actual end dates.\n3. **Tasks scheduled this week, not done**, with the reason where one is noted.\n4. **Manpower deployed**: people and hours logged on Timesheets.\n5. **Material received vs requested**: top 5 lines, from Material Requests and Purchase Receipts.\n6. **Risks / blockers**: open Issues on the project, and Tasks waiting on unfinished ones.\n7. **Look-ahead** — Tasks due in the next 2 weeks.\n\nTone: factual, suitable for a client weekly status email.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

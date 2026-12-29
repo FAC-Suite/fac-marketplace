@@ -1,7 +1,7 @@
 {
   "title": "Safety Incident Trends",
   "description": "Site-safety incident counts, severity mix, and root-cause patterns over time.",
-  "template_content": "Build a safety report for **{{ scope or 'all active sites' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nTally:\n\n- First-Aid, Lost-Time Injury (LTI), Recordable Injury, Near-Miss counts.\n- Total Recordable Injury Rate (TRIR) = (recordable × 200,000) ÷ man-hours worked.\n- Top 3 incident types and top 3 root causes.\n- Trend vs prior period of equal length.\n\nPer site, list any LTI in the period with date, role, and corrective-action status. Conclude with the single highest-leverage corrective action across the portfolio.",
+  "template_content": "Build a safety report for **{{ scope or 'all active sites' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nERPNext has no safety incident doctype. First find where this site logs incidents (a doctype of its own, or Issues of a safety type). If it logs none, say so and stop: never estimate safety figures.\n\nTally:\n\n- First-Aid, Lost-Time Injury (LTI), Recordable Injury, Near-Miss counts.\n- Total Recordable Injury Rate (TRIR) = (recordable × 200,000) ÷ man-hours worked (from Timesheets).\n- Top 3 incident types and top 3 root causes.\n- Trend vs prior period of equal length.\n\nPer site, list any LTI in the period with date, role, and corrective-action status. Conclude with the single highest-leverage corrective action across the portfolio.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

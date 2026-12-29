@@ -1,7 +1,7 @@
 {
   "title": "Time Tracking Insights",
   "description": "Analyse where time actually goes vs planned activity codes; surface scope-creep candidates.",
-  "template_content": "Analyse timesheet entries for project **{{ project_id }}** between **{{ period_start }}** and **{{ period_end }}**.\n\nProduce:\n\n- Hours by activity type, sorted descending.\n- Hours by phase / task, vs the planned hours on the Project Task.\n- Activities or tasks where actual > planned by > {{ overrun_threshold or 25 }}% (scope-creep candidates).\n- Activities with zero planned hours but non-trivial actual hours (likely off-scope).\n- Top 5 contributors and their billable %.\n\nEnd with a one-paragraph narrative summary suitable for the project's status email.",
+  "template_content": "Analyse timesheet entries for project **{{ project_id }}** between **{{ period_start }}** and **{{ period_end }}**.\n\nProduce:\n\n- Hours by activity type, sorted descending.\n- Hours by phase / task, vs the Task's expected time.\n- Activities or tasks where actual > planned by > {{ overrun_threshold or 25 }}% (scope-creep candidates).\n- Activities with zero planned hours but non-trivial actual hours (likely off-scope).\n- Top 5 contributors and their billable %.\n\nEnd with a one-paragraph narrative summary suitable for the project's status email.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

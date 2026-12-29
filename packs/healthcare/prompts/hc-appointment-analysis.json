@@ -1,7 +1,7 @@
 {
   "title": "Patient Appointment Analysis",
   "description": "Volume, no-show rate, lead time, and slot utilization across departments and providers.",
-  "template_content": "Analyse Patient Appointments for **{{ period_start }} to {{ period_end }}** {% if department %}in department **{{ department }}**{% endif %}.\n\nCompute and report:\n\n- Total scheduled, completed, no-show, cancelled, rescheduled (counts and %).\n- Average lead time = days between booking date and appointment date.\n- Slot utilization per provider = booked slots ÷ available slots.\n- No-show rate per provider, department, and day-of-week.\n- Top 5 providers by completed-appointment count.\n\nConclude with two recommendations: where to add slots and where to add overbooking buffer.",
+  "template_content": "Analyse Patient Appointments for **{{ period_start }} to {{ period_end }}** {% if department %}in department **{{ department }}**{% endif %}.\n\nCompute and report:\n\n- Total scheduled, confirmed, completed, no-show, cancelled (counts and %).\n- Average lead time = days between booking date and appointment date.\n- Slot utilization per provider = booked slots ÷ available slots.\n- No-show rate per provider, department, and day-of-week.\n- Top 5 providers by completed-appointment count.\n\nConclude with two recommendations: where to add slots and where to add overbooking buffer.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

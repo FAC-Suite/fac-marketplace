@@ -1,7 +1,7 @@
 {
   "title": "Client Billing Optimization",
   "description": "Find unbilled time and expenses, stale draft invoices, and contracts approaching renewal.",
-  "template_content": "Run a billing-readiness check as of **{{ as_of_date or 'today' }}**.\n\nSurface:\n\n1. **Unbilled timesheets** older than {{ stale_days or 14 }} days, grouped by client, with hours and value.\n2. **Unbilled expenses** logged against active projects, grouped by client.\n3. **Draft Sales Invoices** older than 7 days — list with status and assignee.\n4. **Recurring contracts** ending within {{ renewal_window or 60 }} days.\n5. **Approval-pending timesheets** that are blocking billing.\n\nSort each section by value descending and provide a single 'next action' per row.",
+  "template_content": "Run a billing-readiness check as of **{{ as_of_date or 'today' }}**.\n\nSurface:\n\n1. **Unbilled timesheets** older than {{ stale_days or 14 }} days, grouped by client, with hours and value.\n2. **Unbilled expenses** logged against active projects (Expense Claims where HR is installed, and Purchase Invoices), grouped by client.\n3. **Draft Sales Invoices** older than 7 days — list with status and assignee.\n4. **Contracts and Subscriptions** ending within {{ renewal_window or 60 }} days.\n5. **Approval-pending timesheets** that are blocking billing.\n\nSort each section by value descending and provide a single 'next action' per row.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

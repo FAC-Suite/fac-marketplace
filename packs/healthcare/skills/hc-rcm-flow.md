@@ -12,7 +12,7 @@ skill_type: "Workflow"
 2. **Encounter** — service delivery; clinical documentation captured in Patient Encounter / Inpatient Record.
 3. **Charge capture** — services translated to chargeable Items on a Sales Invoice.
 4. **Coding & claim build** — diagnosis + procedure codes attached; claim packet generated.
-5. **Claim submission** — to TPA / payer; tracked via claim status doctype.
+5. **Claim submission** — to TPA / payer; tracked on Insurance Claim where the site has it.
 6. **Adjudication** — payer reviews; accepts, partially accepts, or denies.
 7. **Posting** — payments and contractual adjustments posted to receivable.
 8. **Denial management** — denied claims worked, resubmitted, or written off.

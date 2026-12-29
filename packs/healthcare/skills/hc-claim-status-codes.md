@@ -6,11 +6,13 @@ skill_type: "Workflow"
 ---
 # Insurance Claim Status Reference
 
+Frappe Health's **Insurance Claim** (ERPNext v16) has only these statuses: Draft, Submitted, Completed, Cancelled, Error. Its amounts are `insurance_claim_amount`, `approved_amount`, `rejected_amount`, `paid_amount`. The states below are the payer's, for sites that record them.
+
 ## Common claim states
 
 - **Submitted** — claim transmitted to TPA.
 - **In Review** — TPA medical / coverage check ongoing.
-- **Approved** — full or partial approval; check `approved_amount` vs `claimed_amount`.
+- **Approved** — full or partial approval; compare the approved amount with the claimed amount.
 - **Denied** — rejected with a reason code.
 - **Paid** — funds received; reconcile against bank deposit.
 - **Resubmitted** — denied claim corrected and resubmitted.

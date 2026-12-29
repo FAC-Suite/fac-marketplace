@@ -10,7 +10,7 @@ skill_type: "Workflow"
 
 - **Item / Item Group / UOM** — the master data spine; a manufactured Item has `is_stock_item=1` and usually `default_bom`.
 - **BOM (Bill of Materials)** — recursive: a BOM has child Items, each of which may itself have a BOM. Watch for `is_default` to know which BOM is current.
-- **Routing / Operation / Workstation** — the process spine; operations consume time on workstations, workstations belong to work centers.
+- **Routing / Operation / Workstation** — the process spine; operations consume time on workstations, and workstations can be grouped by **Plant Floor**. ERPNext has no Work Center doctype: where a user says work center, use Workstation.
 - **Work Order** — links a finished Item, a BOM, a routing, and a quantity. Tracks `material_transferred_for_manufacturing`, `produced_qty`, `process_loss_qty`.
 - **Stock Entry** — every material movement (issue to WO, manufacture, scrap) is a Stock Entry of a specific `purpose`.
 - **Production Plan** — aggregates Sales Orders + Material Requests into Work Orders and PRs.
@@ -22,7 +22,7 @@ skill_type: "Workflow"
 - **First-Pass Yield (FPY)** — units that pass inspection on first attempt ÷ total units inspected.
 - **Schedule adherence** — WOs completed within ±1 day of planned end ÷ total WOs.
 - **Material variance** = (actual qty − BOM qty) × standard rate, summed over consumed components.
-- **Capacity utilization** = loaded hours ÷ available hours per work center per period.
+- **Capacity utilization** = loaded hours ÷ available hours per workstation per period.
 
 ## Common gotchas
 

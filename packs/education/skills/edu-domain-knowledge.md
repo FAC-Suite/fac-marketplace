@@ -6,14 +6,14 @@ skill_type: "Workflow"
 ---
 # Education Domain Knowledge
 
-## ERPNext Education doctypes
+## Frappe Education doctypes
 
 - **Student / Student Applicant / Guardian** — admissions and registry.
 - **Program / Program Enrollment / Course / Course Enrollment** — curriculum hierarchy.
 - **Academic Year / Academic Term** — calendar masters.
 - **Student Group** — section / class roster used for attendance and assessments.
 - **Course Schedule** — timetable per Student Group + Instructor.
-- **Student Attendance** — daily marking; `status` ∈ {Present, Absent, Half Day}.
+- **Student Attendance** — daily marking; `status` ∈ {Present, Absent, Leave}.
 - **Assessment Plan / Assessment Result / Assessment Group** — exam structure and marks.
 - **Fees / Fee Schedule / Fee Structure** — billing.
 - **Instructor** — links to Employee for HR / payroll.

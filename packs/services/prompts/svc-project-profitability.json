@@ -1,7 +1,7 @@
 {
   "title": "Project Profitability Analysis",
-  "description": "Compute realized vs target margin per project, including unbilled WIP and write-offs.",
-  "template_content": "Build a profitability view for project **{{ project_id or 'all active projects' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nFor each project compute:\n\n- Booked revenue (Sales Invoices linked to the project).\n- Recognised revenue (per the project's revenue recognition policy).\n- Direct labour cost = Σ(timesheet hours × cost rate).\n- Subcontractor / expense cost from Purchase Invoices linked to the project.\n- Realised margin amount and %.\n- Variance vs the project's `expected_gross_margin`.\n- Unbilled WIP (recognised revenue minus billed).\n\nFlag any project where realised margin < target − 5 percentage points, and any with unbilled WIP > 30 days old.",
+  "description": "Compare realised margin with a target per project, including work not yet billed.",
+  "template_content": "Build a profitability view for project **{{ project_id or 'all active projects' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nFor each project compute:\n\n- Booked revenue (Sales Invoices linked to the project).\n- Recognised revenue. ERPNext stores no recognition policy, so use booked revenue unless the user names a method.\n- Direct labour cost = Σ(timesheet hours × cost rate).\n- Subcontractor / expense cost from Purchase Invoices linked to the project.\n- Realised margin amount and %.\n- Variance vs the target margin of {{ target_margin or 30 }}%.\n- Unbilled work: the project's billable amount less its billed amount.\n\nFlag any project where realised margin is more than 5 percentage points under target, and any with unbilled work older than 30 days.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {
@@ -21,6 +21,13 @@
       "argument_type": "string",
       "is_required": 0,
       "description": "Project (optional)"
+    },
+    {
+      "argument_name": "target_margin",
+      "argument_type": "number",
+      "is_required": 0,
+      "description": "Target margin %",
+      "default_value": "30"
     }
   ]
 }

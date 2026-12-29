@@ -1,7 +1,7 @@
 {
   "title": "Course Profitability",
   "description": "Revenue, cost, and margin per course or program; drop / merge candidates.",
-  "template_content": "Compute profitability per course / program for **{{ academic_year }}**.\n\nPer course:\n\n- Tuition revenue (after concessions and refunds).\n- Direct cost: faculty cost (Σ contact hours × rate) + lab / consumable cost.\n- Allocated overhead (using the policy: {{ overhead_allocation_basis or 'per-student-share' }}).\n- Gross margin amount and %.\n- Enrollment vs minimum-viable cohort size.\n\nRecommend:\n\n- **Drop candidates**: courses with negative margin AND below MVP cohort.\n- **Merge candidates**: similar low-enrollment courses that can be combined.\n- **Scale candidates**: high-margin courses with waitlists.\n",
+  "template_content": "Compute profitability per course / program for **{{ academic_year }}**.\n\nPer course:\n\n- Tuition revenue (after concessions and refunds).\n- Direct cost: faculty cost (Σ contact hours × rate) + lab / consumable cost. ERPNext records no teaching rate, so ask for one.\n- Allocated overhead (using the policy: {{ overhead_allocation_basis or 'per-student-share' }}).\n- Gross margin amount and %.\n- Enrollment vs minimum-viable cohort size (ask for that size).\n\nRecommend:\n\n- **Drop candidates**: courses with negative margin AND below MVP cohort.\n- **Merge candidates**: similar low-enrollment courses that can be combined.\n- **Scale candidates**: high-margin courses that are full.\n",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

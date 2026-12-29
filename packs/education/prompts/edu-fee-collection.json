@@ -1,7 +1,7 @@
 {
   "title": "Fee Collection Analysis",
   "description": "Collection % by program, aged outstanding, and concession / scholarship usage.",
-  "template_content": "Build a fee collection report for **{{ academic_year }}** as of **{{ as_of_date or 'today' }}**.\n\nPer program:\n\n- Total fees billed.\n- Total collected.\n- Collection % = collected ÷ billed.\n- Outstanding aged into 0-30 / 31-60 / 61-90 / 90+ buckets.\n- Concessions / scholarships granted (count and total ₹ value).\n\nList top 20 students by outstanding amount, with last-payment date and parent contact.\n\nEnd with a forecast of collection by month-end if current trajectory continues.",
+  "template_content": "Build a fee collection report for **{{ academic_year }}** as of **{{ as_of_date or 'today' }}**.\n\nPer program:\n\n- Total fees billed.\n- Total collected.\n- Collection % = collected ÷ billed.\n- Outstanding aged into 0-30 / 31-60 / 61-90 / 90+ buckets.\n- Concessions / scholarships granted (count and total value), where recorded.\n\nList top 20 students by outstanding amount, with last-payment date and parent contact.\n\nEnd with a forecast of collection by month-end if current trajectory continues.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

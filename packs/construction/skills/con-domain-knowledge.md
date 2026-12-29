@@ -8,13 +8,21 @@ skill_type: "Workflow"
 
 ## Core ERPNext objects
 
-- **Project / Project Task** — WBS-aligned tree; tasks carry `expected_start_date`, `expected_end_date`, `expected_time`, `actual_time`.
+- **Project / Task** — Tasks form the WBS tree (`parent_task`, `is_group`) and carry `exp_start_date`, `exp_end_date`, `expected_time`, `actual_time`.
 - **Timesheet / Activity Cost** — labour tracking with bill / cost rates per role.
-- **BOQ items** modelled as a child table on Project or as Items linked via Material Request.
+- **Budget** — can be set against a Project.
 - **Purchase Order / Purchase Receipt / Stock Entry** — material lifecycle on site.
 - **Subcontracting Order / Subcontracting Receipt** — for outsourced scopes.
 - **Asset / Asset Repair / Asset Movement** — for plant and equipment.
 - **Cost Center** — typically site-aligned; project finance rolls up by cost center.
+
+## What ERPNext does not record
+
+There is no BOQ, change order or safety incident doctype. A site may have added its own, so look for one first. Without it:
+
+- Planned material quantities: Material Requests raised against the Project.
+- Changes in scope: further Sales Orders linked to the Project.
+- Safety incidents: Issues, only if the site logs them there. Never estimate them.
 
 ## Earned Value Management vocabulary
 

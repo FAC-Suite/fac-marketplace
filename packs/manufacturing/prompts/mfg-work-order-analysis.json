@@ -1,7 +1,7 @@
 {
   "title": "Work Order Analysis",
   "description": "Diagnose a single Work Order — schedule adherence, material consumption variance, and operation-level bottlenecks.",
-  "template_content": "Analyze Work Order **{{ work_order_id }}**.\n\nReport:\n\n1. Schedule: planned vs actual start/finish, total elapsed time, idle time.\n2. Material consumption: planned vs actual qty per component, with variance and cost impact.\n3. Operations: time per operation vs routing standard, with variance flags.\n4. Quality: inspection results, rework hours, scrap cost.\n\nConclude with a one-paragraph summary suitable for a shift handover.",
+  "template_content": "Analyze Work Order **{{ work_order_id }}**.\n\nReport:\n\n1. Schedule: planned vs actual start/finish, total elapsed time, idle time.\n2. Material consumption: planned vs actual qty per component, with variance and cost impact.\n3. Operations: time per operation vs routing standard, with variance flags.\n4. Quality: inspection results, scrap cost, and rework hours where recorded.\n\nConclude with a one-paragraph summary suitable for a shift handover.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

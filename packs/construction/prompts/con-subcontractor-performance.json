@@ -1,7 +1,7 @@
 {
   "title": "Subcontractor Performance",
   "description": "Quality, schedule, and cost performance per subcontractor across active and recent projects.",
-  "template_content": "Score subcontractors based on activity in the period **{{ period_start }} to {{ period_end }}**.\n\nPer subcontractor (Supplier with `supplier_type=Subcontractor`):\n\n- Active jobs and total contracted value.\n- On-time milestone completion %.\n- Quality incidents / rework events (linked to Quality Inspection or Issue records).\n- Cost variance vs contracted price.\n- Average days from invoice to certification (slowest = receivable risk for them).\n- Safety incidents on their scopes.\n\nComposite score (0–100) = 40% schedule + 30% quality + 20% cost + 10% safety. Rank descending. Highlight any subcontractor whose composite dropped > 15 points vs prior period.",
+  "template_content": "Score subcontractors based on activity in the period **{{ period_start }} to {{ period_end }}**.\n\nTreat as subcontractors the suppliers on Subcontracting Orders and those in a subcontractor Supplier Group.\n\nPer subcontractor:\n\n- Active jobs and total contracted value.\n- On-time milestone completion %.\n- Quality incidents / rework events (linked to Quality Inspection or Issue records).\n- Cost variance vs contracted price.\n- Average days from invoice to certification (slowest = receivable risk for them).\n- Safety incidents on their scopes, where the site logs them.\n\nComposite score (0–100) = 40% schedule + 30% quality + 20% cost + 10% safety. Where a part is not recorded, leave it out, rescale the rest and say so. Rank descending. Highlight any subcontractor whose composite dropped > 15 points vs prior period.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

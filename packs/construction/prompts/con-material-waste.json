@@ -1,7 +1,7 @@
 {
   "title": "Material Waste Analysis",
-  "description": "Compare BOQ vs actual material consumption per project; surface waste hot-spots.",
-  "template_content": "Analyse material waste for project **{{ project_id }}** from start to **{{ as_of_date or 'today' }}**.\n\nFor each material:\n\n- BOQ qty (planned).\n- Actual issued qty.\n- Variance qty and % over BOQ.\n- Variance value at average issue rate.\n- Likely cause class (over-ordering, breakage, theft, scope change) — flag based on Stock Entry purposes and rework records.\n\nRank by variance value descending. Materials with > {{ waste_threshold or 8 }}% variance get a recommended action: tighten cut-list, switch to bulk packs, or audit storage.",
+  "description": "Compare planned vs issued material per project; surface waste hot-spots.",
+  "template_content": "Analyse material waste for project **{{ project_id }}** from start to **{{ as_of_date or 'today' }}**.\n\nFor each material:\n\n- Planned qty: from this site's BOQ doctype if it has one, otherwise from Material Requests raised against the project. Say which.\n- Actual issued qty (Stock Entries against the project).\n- Variance qty and % over plan.\n- Variance value at average issue rate.\n- Likely cause class (over-ordering, breakage, theft, scope change) — flag based on Stock Entry purposes and rework records, and write 'unknown' where they do not show one.\n\nRank by variance value descending. Materials with > {{ waste_threshold or 8 }}% variance get a recommended action: tighten cut-list, switch to bulk packs, or audit storage.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

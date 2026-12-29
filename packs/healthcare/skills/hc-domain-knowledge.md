@@ -6,10 +6,10 @@ skill_type: "Workflow"
 ---
 # Healthcare Domain Knowledge (ERPNext + general)
 
-## ERPNext Healthcare doctypes
+## Frappe Health doctypes
 
 - **Patient** — registry; linked to Customer for billing.
-- **Patient Appointment** — scheduling; `status` ∈ {Scheduled, Open, Closed, Rescheduled, Cancelled, No Show}.
+- **Patient Appointment** — scheduling; `status` ∈ {Scheduled, Open, Confirmed, Checked In, Checked Out, Closed, Cancelled, No Show}; `reminded` marks a reminder sent.
 - **Patient Encounter** — clinical event; carries diagnosis, drug prescription, lab tests.
 - **Healthcare Practitioner** — doctor master; tied to a Practitioner Schedule.
 - **Practitioner Schedule** — slot template; `time_slots` child table.
@@ -19,8 +19,9 @@ skill_type: "Workflow"
 
 ## Cross-cutting
 
-- **Sales Invoice** with `is_pos=1` for OP billing; with `is_inpatient=1` for IP discharge.
-- **Item** with `is_healthcare_service=1` for procedures and consultations.
+- **Sales Invoice** carries `patient`, `ref_practitioner` and `service_unit`; each line names its source record in `reference_dt`.
+- **Item** — consultations, procedures and tests are billed as Items.
+- **Insurance Claim** — only on ERPNext v16.
 
 ## Key KPIs
 

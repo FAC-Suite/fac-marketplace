@@ -1,7 +1,7 @@
 {
   "title": "Doctor Utilization & Productivity",
-  "description": "Patient throughput, slot utilization, and average consultation time per doctor.",
-  "template_content": "Build a doctor productivity report for **{{ period_start }} to {{ period_end }}**.\n\nPer practitioner:\n\n- Available slots (per the schedule template).\n- Booked slots and slot utilization %.\n- Patients seen (Patient Encounters).\n- Average consultation duration (encounter end − start).\n- Repeat-patient %.\n- Revenue generated (consultations + procedures + linked Sales Invoices).\n\nGroup by department. Flag any practitioner with utilization < {{ underused_threshold or 60 }}% or average consultation > {{ long_consult_threshold or 30 }} minutes.",
+  "description": "Patient throughput, slot utilization, and average booked time per doctor.",
+  "template_content": "Build a doctor productivity report for **{{ period_start }} to {{ period_end }}**.\n\nPer practitioner:\n\n- Available slots (per the schedule template).\n- Booked slots and slot utilization %.\n- Patients seen (Patient Encounters).\n- Average booked duration from Patient Appointments (no consultation end time is recorded).\n- Repeat-patient %.\n- Revenue generated (consultations + procedures + linked Sales Invoices).\n\nGroup by department. Flag any practitioner with utilization < {{ underused_threshold or 60 }}% or average booked duration > {{ long_consult_threshold or 30 }} minutes.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

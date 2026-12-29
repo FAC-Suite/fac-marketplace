@@ -1,7 +1,7 @@
 {
   "title": "Production Efficiency Report",
   "description": "Compare planned vs actual production for a given period, surfacing OEE drivers and downtime causes.",
-  "template_content": "Produce a Production Efficiency Report for **{{ work_center or 'all work centers' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nInclude:\n\n- Planned vs actual output, by item and by shift.\n- OEE (Availability × Performance × Quality) per work center.\n- Top 3 downtime reasons with cumulative hours lost.\n- Yield % and scrap cost.\n- A trend line vs the previous {{ comparison_periods or 4 }} comparable periods.\n\nCall out anything outside ±10% of plan and recommend the highest-leverage corrective action.",
+  "template_content": "Produce a Production Efficiency Report for **{{ workstation or 'all workstations' }}** covering **{{ period_start }} to {{ period_end }}**.\n\nInclude:\n\n- Planned vs actual output, by item and by workstation.\n- OEE (Availability × Performance × Quality) per workstation. If the site does not record what a factor needs, say which factor is missing instead of estimating it.\n- Top 3 stop reasons from Downtime Entries with cumulative hours lost.\n- Yield % and scrap cost.\n- A trend line vs the previous {{ comparison_periods or 4 }} comparable periods.\n\nCall out anything outside ±10% of plan and recommend the highest-leverage corrective action.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {
@@ -17,10 +17,10 @@
       "description": "Period End (YYYY-MM-DD)"
     },
     {
-      "argument_name": "work_center",
+      "argument_name": "workstation",
       "argument_type": "string",
       "is_required": 0,
-      "description": "Work Center (optional)"
+      "description": "Workstation (optional)"
     },
     {
       "argument_name": "comparison_periods",

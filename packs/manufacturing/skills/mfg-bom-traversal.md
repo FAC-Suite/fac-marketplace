@@ -27,5 +27,5 @@ BOM
 ## Pitfalls
 
 - A BOM can have multiple versions; always use `is_default=1` unless explicitly told to use a specific revision.
-- A scrap item appears in the `scrap_items` child table, not `items` — don't double-count.
+- Scrap is kept apart from `items`, in `scrap_items` on ERPNext v15 and `secondary_items` on v16 — don't double-count.
 - `qty` is in the parent's UOM; `stock_qty` is in stock UOM. Use `stock_qty` when summing for stock checks.

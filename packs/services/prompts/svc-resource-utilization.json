@@ -1,7 +1,7 @@
 {
   "title": "Resource Utilization Report",
   "description": "Track billable utilization per consultant/employee, with bench-time and overtime flags.",
-  "template_content": "Build a resource-utilization report for **{{ team or 'all employees with role Consultant'}}** covering **{{ period_start }} to {{ period_end }}**.\n\nPer employee:\n\n- Available hours (calendar × planned working hours per day, minus public holidays and approved leave).\n- Billable hours (timesheets where the activity is billable).\n- Non-billable hours (internal projects, training, admin).\n- Utilization % = billable ÷ available.\n- Overtime hours (logged − planned).\n\nOutput a summary by team, then a per-person table sorted by utilization ascending. Flag anyone < {{ low_threshold or 60 }}% utilization (bench risk) or > {{ high_threshold or 95 }}% (burnout risk).",
+  "template_content": "Build a resource-utilization report for **{{ team or 'all employees with role Consultant'}}** covering **{{ period_start }} to {{ period_end }}**.\n\nPer employee:\n\n- Available hours (calendar × planned working hours per day, minus holidays, and approved leave where HR is installed).\n- Billable hours (timesheets where the activity is billable).\n- Non-billable hours (internal projects, training, admin).\n- Utilization % = billable ÷ available.\n- Overtime hours (logged − planned).\n\nOutput a summary by team, then a per-person table sorted by utilization ascending. Flag anyone < {{ low_threshold or 60 }}% utilization (bench risk) or > {{ high_threshold or 95 }}% (burnout risk).",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

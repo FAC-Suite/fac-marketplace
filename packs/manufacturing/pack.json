@@ -2,7 +2,7 @@
   "id": "manufacturing",
   "title": "Manufacturing Pack",
   "description": "BOM costing, production efficiency, material planning and quality trends for manufacturers.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "FAC Suite",
   "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/manufacturing",
   "icon": "factory",

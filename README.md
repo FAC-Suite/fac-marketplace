@@ -14,9 +14,9 @@ tagged.
 | Manufacturing Pack | Manufacturing | 4 | 7 | Work order board |
 | Retail & Distribution Pack | Retail & Distribution | 4 | 7 | Reorder watch |
 | Services Pack | Services | 4 | 7 | Project health |
-| Healthcare Pack | Healthcare | 4 | 6 | |
+| Healthcare Pack (needs Frappe Health) | Healthcare | 4 | 6 | |
 | Construction Pack | Construction | 4 | 6 | |
-| Education Pack | Education | 4 | 6 | |
+| Education Pack (needs Frappe Education) | Education | 4 | 6 | |
 | HR & Payroll Pack | HR & Payroll | | | Who's out (needs Frappe HR) |
 | Accounting Pack | Accounting | | | Overdue receivables |
 

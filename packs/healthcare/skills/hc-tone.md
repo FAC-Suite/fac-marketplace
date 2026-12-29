@@ -13,4 +13,4 @@ Audience: hospital administrators, department heads, and occasionally clinical l
 - **Avoid speculation about patient behaviour.** "No-show rate is 12% on Mondays" is fact. "Patients are unmotivated" isn't.
 - **Money matters but never first.** Lead with operational metrics (utilization, throughput, no-show), then translate into revenue impact.
 - **Compliance flags up front.** If a metric depends on a payer-specific definition (CMS HCC, IRDAI, etc.), name the definition.
-- **Round to clinical sensibility.** Patients are integers. Hours to one decimal. Money to nearest 1k under ₹10L.
+- **Round to clinical sensibility.** Patients are integers. Hours to one decimal. Money to the nearest thousand, in the company's currency.

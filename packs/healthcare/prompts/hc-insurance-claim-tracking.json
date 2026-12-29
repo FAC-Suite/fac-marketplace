@@ -1,7 +1,7 @@
 {
   "title": "Insurance Claim Tracking",
   "description": "Status mix, average reimbursement turnaround, and aged outstanding claims by payer.",
-  "template_content": "Build an insurance-claims dashboard covering claims submitted in the period **{{ period_start }} to {{ period_end }}**.\n\nGroup by payer / TPA. For each:\n\n- Claims submitted (count + value).\n- Approved (count + value).\n- Rejected (count + value, with the top 3 rejection reasons).\n- Pending > 30 days, > 60 days, > 90 days.\n- Average days from submission to settlement.\n- Reimbursement % = approved value ÷ submitted value.\n\nHighlight any payer whose 60-day-pending bucket grew > 25% vs prior period; suggest follow-up cadence.",
+  "template_content": "Build an insurance-claims dashboard covering claims submitted in the period **{{ period_start }} to {{ period_end }}**.\n\nUse the Insurance Claim records. If this site has none, say so and stop.\n\nGroup by payer / TPA. For each:\n\n- Claims submitted (count + value).\n- Approved (count + value).\n- Rejected (count + value, with reasons where recorded).\n- Pending > 30 days, > 60 days, > 90 days.\n- Average days from submission to settlement.\n- Reimbursement % = approved value ÷ submitted value.\n\nHighlight any payer whose 60-day-pending bucket grew > 25% vs prior period; suggest follow-up cadence.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {

@@ -1,7 +1,7 @@
 {
   "title": "No-Show Analysis",
   "description": "Where, when, and which patient cohorts no-show most — and what to try about it.",
-  "template_content": "Analyse no-show patterns for the last **{{ lookback_days or 90 }}** days.\n\nSlice no-show rate by:\n\n- Department.\n- Day of week and hour of day.\n- Lead time bucket (same-day, 1-3 days, 4-7 days, 8-14, 15+).\n- Patient cohort: new vs returning, age bucket, distance bucket if patient address available.\n- Reminder status: SMS sent / not sent, confirmed / unconfirmed.\n\nIdentify the two highest-leverage interventions (e.g. 'add a 24-hour reminder to slot type X', 'overbook 10% on Monday mornings'). Quantify the expected reclaimed slots per week.",
+  "template_content": "Analyse no-show patterns for the last **{{ lookback_days or 90 }}** days.\n\nSlice no-show rate by:\n\n- Department.\n- Day of week and hour of day.\n- Lead time bucket (same-day, 1-3 days, 4-7 days, 8-14, 15+).\n- Patient cohort: new vs returning, age bucket, distance bucket if patient address available.\n- Reminder status: reminder sent or not.\n\nIdentify the two highest-leverage interventions (e.g. 'add a 24-hour reminder to slot type X', 'overbook 10% on Monday mornings'). Quantify the expected reclaimed slots per week.",
   "rendering_engine": "Jinja2",
   "arguments": [
     {
