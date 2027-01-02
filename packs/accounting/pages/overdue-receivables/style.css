@@ -1,5 +1,187 @@
-.orx #rules,
-.orx #cap {
+.pg-note {
   color: var(--mk-text-muted);
-  margin: 8px 0;
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.pg-panel {
+  background: var(--mk-surface);
+  border-radius: calc(var(--mk-radius) + 4px);
+  padding: 16px 20px;
+}
+
+.pg-track {
+  position: relative;
+  width: 100%;
+  min-width: 72px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--mk-border);
+  overflow: hidden;
+}
+
+.pg-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--mk-info);
+}
+
+.pg-fill.is-danger {
+  background: var(--mk-stage-late);
+}
+
+.pg-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.pg-meter small {
+  color: var(--mk-text-muted);
+  font-size: 12px;
+}
+
+.mk-row-lead {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.mk-row-lead > div {
+  max-width: 100%;
+}
+
+.mk-row-toggle {
+  order: 1;
+  margin: 0;
+  padding: 0;
+  color: var(--mk-info);
+  font-size: 12px;
+}
+
+.mk-row-toggle::after {
+  content: " \25B8";
+}
+
+.mk-row-toggle[aria-expanded="true"]::after {
+  content: " \25BE";
+}
+
+.pg-select {
+  margin-left: auto;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  background: var(--mk-bg);
+  color: var(--mk-text);
+  padding: 6px 10px;
+  font: inherit;
+}
+
+.orx-total {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.orx-total > .mk-rows-search {
+  margin-left: auto;
+}
+
+.orx-total > .pg-select + .mk-rows-search {
+  margin-left: 0;
+}
+
+.orx-label,
+.orx-counts {
+  color: var(--mk-text-muted);
+  font-size: 13px;
+}
+
+.orx-figure {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.orx-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.orx-band {
+  display: grid;
+  grid-template-columns: 96px minmax(80px, 1fr) minmax(96px, auto) 80px;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: var(--mk-radius);
+  background: transparent;
+  color: var(--mk-text);
+  padding: 7px 10px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.orx-band:hover,
+.orx-band[aria-pressed="true"] {
+  background: var(--mk-bg);
+}
+
+.orx-band[aria-pressed="true"] .orx-band-label {
+  font-weight: 600;
+}
+
+.orx-band-amount {
+  text-align: right;
+  font-weight: 500;
+}
+
+.orx-band-count {
+  color: var(--mk-text-muted);
+  font-size: 12px;
+  text-align: right;
+}
+
+@media (max-width: 520px) {
+  .orx-band {
+    grid-template-columns: 88px minmax(40px, 1fr) auto;
+  }
+
+  .orx-band-count {
+    display: none;
+  }
+}
+
+.mk-rows-scroll > * {
+  min-width: 0;
+}
+
+/* A long name wraps instead of running into the next column. */
+.mk-row-lead > div {
+  min-width: 0;
+}
+
+.mk-row-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The name takes a line, the values get columns wide enough to read. */
+@media screen and (max-width: 720px) {
+  .mk-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  /* The header's lead label too, so the column labels stay over their values. */
+  .mk-row-lead,
+  .mk-row > .mk-row-sub:first-child {
+    grid-column: 1 / -1;
+  }
 }

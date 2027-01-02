@@ -2,7 +2,7 @@
   "id": "retail-distribution",
   "title": "Retail & Distribution Pack",
   "description": "Inventory turnover, slow-moving stock, reorder suggestions and SKU forecasts for retailers and distributors.",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "author": "FAC Suite",
   "homepage": "https://github.com/FAC-Suite/fac-marketplace/tree/main/packs/retail-distribution",
   "icon": "store",

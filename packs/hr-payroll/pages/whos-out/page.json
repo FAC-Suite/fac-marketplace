@@ -1,11 +1,23 @@
 {
   "title": "Who's out",
-  "description": "Approved leave for today, this week and next week: who is away, why, and when they are back.",
+  "description": "A two-week calendar of approved leave: who is away each day, and how many at once.",
   "slug": "whos-out",
-  "suggested_roles": ["HR User", "HR Manager"],
+  "suggested_roles": [
+    "HR User",
+    "HR Manager"
+  ],
   "manifest": {
-    "reads": ["Leave Application"],
+    "reads": [
+      "Leave Application"
+    ],
     "writes": [],
-    "requires": {"apps": ["hrms"], "doctypes": ["Leave Application"]}
+    "requires": {
+      "apps": [
+        "hrms"
+      ],
+      "doctypes": [
+        "Leave Application"
+      ]
+    }
   }
 }

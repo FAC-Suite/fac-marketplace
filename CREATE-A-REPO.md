@@ -152,6 +152,11 @@ const rows = await fac.list("Quotation", {
 });
 ```
 
+In `style.css`, the only at-rules kept are `@media`, `@supports`, `@keyframes` and `@font-face`;
+others, `@container` among them, are removed when the page is served. The page runs in its own
+frame, so `@media` measures the width the page actually has: use it for narrow screens and the
+side panel.
+
 **The manifest is a promise the site holds you to.** A marketplace page always runs in a
 walled-off frame. That frame refuses every read or write the manifest does not declare. The admin
 sees the manifest in plain words before installing.

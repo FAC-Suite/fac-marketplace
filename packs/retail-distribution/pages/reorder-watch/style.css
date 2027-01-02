@@ -1,4 +1,131 @@
-.rw #rules {
+.pg-note {
   color: var(--mk-text-muted);
-  margin: 8px 0;
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.pg-panel {
+  background: var(--mk-surface);
+  border-radius: calc(var(--mk-radius) + 4px);
+  padding: 16px 20px;
+}
+
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-chip {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-text-muted);
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pg-chip strong {
+  color: var(--mk-text);
+  font-weight: 600;
+}
+
+.pg-chip[aria-pressed="true"] {
+  background: var(--mk-tone-info-bg);
+  color: var(--mk-tone-info-text);
+}
+
+.pg-chip[aria-pressed="true"] strong {
+  color: var(--mk-tone-info-text);
+}
+
+.pg-select {
+  margin-left: auto;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  background: var(--mk-bg);
+  color: var(--mk-text);
+  padding: 6px 10px;
+  font: inherit;
+}
+
+.pg-track {
+  position: relative;
+  width: 100%;
+  min-width: 72px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--mk-border);
+  overflow: hidden;
+}
+
+.pg-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 999px;
+  background: var(--mk-info);
+}
+
+.pg-fill.is-danger {
+  background: var(--mk-stage-late);
+}
+
+.pg-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.pg-meter small {
+  color: var(--mk-text-muted);
+  font-size: 12px;
+}
+
+.rw-tools {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.pg-fill.is-coming {
+  opacity: 0.35;
+}
+
+.mk-row-cell > .mk-badge {
+  width: fit-content;
+}
+
+.mk-rows-scroll > * {
+  min-width: 0;
+}
+
+/* A long name wraps instead of running into the next column. */
+.mk-row-lead > div {
+  min-width: 0;
+}
+
+.mk-row-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* The name takes a line, the values get columns wide enough to read. */
+@media screen and (max-width: 800px) {
+  .mk-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 96px;
+    gap: 8px;
+  }
+
+  /* The header's lead label too, so the column labels stay over their values. */
+  .mk-row-lead,
+  .mk-row > .mk-row-sub:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .mk-row > :nth-child(2) {
+    grid-column: 1 / -1;
+  }
 }

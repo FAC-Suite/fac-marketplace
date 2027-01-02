@@ -1,11 +1,25 @@
 {
   "title": "Project health",
-  "description": "Open projects with their progress, cost against budget and overdue tasks, so late or over-budget work stands out.",
+  "description": "Open projects with progress and budget used side by side, what is late, and the overdue tasks under each.",
   "slug": "project-health",
-  "suggested_roles": ["Projects User", "Projects Manager"],
+  "suggested_roles": [
+    "Projects User",
+    "Projects Manager"
+  ],
   "manifest": {
-    "reads": ["Project", "Task"],
+    "reads": [
+      "Project",
+      "Task"
+    ],
     "writes": [],
-    "requires": {"apps": ["erpnext"], "doctypes": ["Project", "Task"]}
+    "requires": {
+      "apps": [
+        "erpnext"
+      ],
+      "doctypes": [
+        "Project",
+        "Task"
+      ]
+    }
   }
 }

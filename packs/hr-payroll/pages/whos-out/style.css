@@ -1,5 +1,134 @@
-.wo #rules,
-.wo #cap {
+.pg-note {
   color: var(--mk-text-muted);
-  margin: 8px 0;
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.pg-panel {
+  background: var(--mk-surface);
+  border-radius: calc(var(--mk-radius) + 4px);
+  padding: 16px 20px;
+}
+
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pg-chip {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-text-muted);
+  padding: 6px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.pg-chip strong {
+  color: var(--mk-text);
+  font-weight: 600;
+}
+
+.pg-chip[aria-pressed="true"] {
+  background: var(--mk-tone-info-bg);
+  color: var(--mk-tone-info-text);
+}
+
+.pg-chip[aria-pressed="true"] strong {
+  color: var(--mk-tone-info-text);
+}
+
+.pg-select {
+  margin-left: auto;
+  border: 1px solid var(--mk-border);
+  border-radius: var(--mk-radius);
+  background: var(--mk-bg);
+  color: var(--mk-text);
+  padding: 6px 10px;
+  font: inherit;
+}
+
+.wo-scroll {
+  overflow-x: auto;
+}
+
+.wo-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.wo-person {
+  width: 200px;
+  text-align: left;
+  font-weight: 500;
+  padding: 8px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wo-person small,
+.wo-day small {
+  display: block;
+  color: var(--mk-text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.wo-day {
+  text-align: center;
+  padding: 6px 1px;
+}
+
+.wo-day.is-weekend {
+  background: var(--mk-surface);
+}
+
+.wo-day.is-today {
+  background: var(--mk-tone-info-bg);
+}
+
+.wo-day.is-week-start {
+  border-left: 2px solid var(--mk-border);
+}
+
+.wo-table tbody th,
+.wo-table tbody td,
+.wo-table thead th {
+  border-bottom: 1px solid var(--mk-border);
+}
+
+.wo-leave {
+  display: block;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--mk-info);
+  text-decoration: none;
+}
+
+.wo-leave.is-half {
+  background: linear-gradient(135deg, var(--mk-info) 0 50%, var(--mk-tone-info-bg) 50% 100%);
+}
+
+.wo-total th,
+.wo-total td {
+  color: var(--mk-text-muted);
+  font-size: 12px;
+}
+
+@media (max-width: 520px) {
+  .wo-table {
+    min-width: 560px;
+  }
+
+  .wo-person {
+    width: 116px;
+    padding-inline: 8px;
+  }
 }
